@@ -11,7 +11,7 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 9 — Quality Control (implemented & verified with intentionally defective media; live Blender/FFmpeg media verification remains open for Phases 4, 5, 7).**
+**Phase 10 — React Production Dashboard (implemented, TypeScript-checked & Vite-built cleanly; live Blender/FFmpeg verification remains open for Phases 4, 5, 7).**
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings, logging, JSON error handling, Pydantic project/scene schemas, health endpoints.
@@ -22,9 +22,10 @@ Implemented so far:
 - **Phase 6 — 2D Motion Graphics Engine:** programmatic SVG engine (`engines/motion_graphics/`) and `/api/v1/engines/motion-graphics/*`.
 - **Phase 7 — Cinematic Video Composition (Partial — live MP4 export pending):** FFmpeg filtergraph, adapter, `9:16`/`16:9` presets, `/api/v1/engines/composition/*`. **FFmpeg/FFprobe not installed.**
 - **Phase 8 — Rendering Infrastructure:** Preview/Standard/High-Quality profiles, local & approval-gated cloud adapters, persistent JSON job queue, pure-stdlib CPU/RAM/disk monitor, `/api/v1/rendering/*`.
-- **Phase 9 — Quality Control:** Missing-frame & pure-stdlib PNG black-frame detection, MP4 box integrity, WAV audio/silence check, A/V sync drift check, resolution/duration validation, render log inspection, scientific review checklist (explicitly never certifies scientific accuracy automatically), asset licensing audit, and `POST /api/v1/qc/projects/{project_id}/review`.
+- **Phase 9 — Quality Control:** Missing-frame & PNG black-frame detection, MP4 box integrity, WAV audio/silence check, A/V sync drift check, resolution/duration validation, render log inspection, scientific review checklist, asset licensing audit, `/api/v1/qc/projects/{project_id}/review`.
+- **Phase 10 — React Production Dashboard:** Lightweight React 19 + Vite 6 + TypeScript 5 studio interface (`frontend/`, 0 UI-framework bloat) with 10 live API-wired modules: Dashboard, Projects, Script & Scenes, Scientific Templates, Scene Config, Motion Graphics (live SVG preview), Rendering Queue, Quality Control, Export Centre, and History & Diagnostics.
 
-**Not yet implemented (planned for later phases):** React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
+**Not yet implemented (planned for later phases):** expanded subject template library (Phase 11) and final release packaging (Phase 12).
 
 ---
 
@@ -65,6 +66,15 @@ cp .env.example .env
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 ```
+
+## Running the Frontend Dashboard Locally (Phase 10)
+
+```powershell
+cd frontend
+npm run dev
+```
+
+Open `http://127.0.0.1:5173` (Vite proxies `/api` and `/health` to `http://127.0.0.1:8000`).
 
 Verify the endpoints:
 - Service metadata: `http://127.0.0.1:8000/`
@@ -139,7 +149,7 @@ knowverse_science_engine/
 | 7 | Cinematic Video Composition | Partial — code & mocked tests pass; live MP4 export pending FFmpeg |
 | 8 | Rendering Infrastructure | Complete at code/API level (live render backends pending install) |
 | 9 | Quality Control | Complete at code/test level (real Blender/FFmpeg media pending) |
-| 10 | React Production Dashboard | Pending |
+| 10 | React Production Dashboard | Complete (TS typecheck & Vite production build verified) |
 | 11 | Scientific Template Library | Pending |
 | 12 | Final Integration and Release | Pending |
 

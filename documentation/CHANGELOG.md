@@ -2,6 +2,16 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 10: React Production Dashboard (2026-12-30)
+
+### Added
+- Lightweight React 19 + Vite 6 + TypeScript 5 dashboard (`frontend/`): only 69 npm packages installed (`react`, `react-dom`, `vite`, `@vitejs/plugin-react`, `typescript`, `@types/react`, `@types/react-dom`), zero UI-framework bloat.
+- Typed FastAPI client (`frontend/src/api/client.ts`) and Vite proxy for `/api` & `/health`.
+- Dark-studio responsive CSS design system (`frontend/src/styles.css`).
+- 10 live API-wired modules across `DashboardViews.tsx`, `ProductionViews.tsx`, and `App.tsx`: Dashboard, Projects (create/duplicate/status/delete), Script & Scenes (add/reorder/delete/reflow), Scientific Templates (discover/configure), Scene Config (Blender plan preview), Motion Graphics (live SVG preview), Rendering (profiles/adapters/queue/dispatch/retry/cancel), Quality Control (separate technical/licensing/scientific verdicts), Export Centre (9:16 & 16:9 dry-run plans), and History & Diagnostics.
+- Updated `.gitignore` to exclude `frontend/node_modules/`, `frontend/dist/`, `frontend/.vite/`, and `exports/`.
+- Phase 10 completion report (`documentation/PHASE_10_REPORT.md`).
+
 ## [0.1.0] — Phase 9: Quality Control (2026-12-30)
 
 ### Added
