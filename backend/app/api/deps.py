@@ -13,6 +13,8 @@ from backend.app.services.template_service import TemplateManager
 from engines.blender.adapter import BlenderAdapter
 from engines.video_composition.ffmpeg_adapter import FFmpegAdapter
 from engines.video_composition.service import VideoCompositionService
+from rendering.adapters import LocalBlenderRenderAdapter, OptionalCloudRenderAdapter
+from rendering.queue import RenderJobQueue
 
 
 def get_project_repository(
@@ -59,3 +61,19 @@ def get_video_composition_service(
         timeout_seconds=settings.ffmpeg_timeout_seconds,
     )
     return VideoCompositionService(adapter=adapter, exports_dir=settings.exports_dir)
+
+
+def get_render_job_queue(
+    settings: Settings = Depends(get_settings),
+    blender_adapter: BlenderAdapter = Depends(get_blender_adapter),
+) -> RenderJobQueue:
+    """Provide the persistent render job queue with local + optional cloud adapters."""
+    adapters = {
+        "local_blender": LocalBlenderRenderAdapter(blender_adapter),
+        "cloud_optional": OptionalCloudRenderAdapter(
+            enabled=settings.cloud_rendering_enabled,
+            provider_name=settings.cloud_provider_name,
+            estimated_cost_per_job_usd=settings.cloud_estimated_cost_usd,
+        ),
+    }
+    return RenderJobQueue(jobs_dir=Path(settings.renders_dir) / "jobs", adapters=adapters)

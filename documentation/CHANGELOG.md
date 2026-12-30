@@ -2,6 +2,19 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 8: Rendering Infrastructure (2026-12-30)
+
+### Added
+- Hardware-aware render profiles (`rendering/profiles/profiles.py`): `preview`, `standard`, `high_quality`.
+- Pure-stdlib host CPU/RAM/disk resource monitor (`rendering/resources.py`) with suitability advisories (measured host: 4 logical cores, `3.8 GB` RAM, `55.72 GB` free on `D:\`).
+- Pluggable rendering adapters (`rendering/adapters/`): `RenderBackendAdapter` ABC, `LocalBlenderRenderAdapter`, and disabled-by-default `OptionalCloudRenderAdapter` enforcing explicit cost, data-upload, and budget approval (`403 CLOUD_APPROVAL_REQUIRED` / `CLOUD_BUDGET_INSUFFICIENT`).
+- Persistent atomic JSON job queue (`rendering/queue/job_queue.py`) with strict lifecycle transitions (`queued`, `running`, `completed`, `failed`, `cancelled`), failure diagnostics, and retry limits.
+- REST endpoints (`backend/app/api/render_jobs.py`) under `/api/v1/rendering/{profiles,resources,adapters,jobs...}`.
+- Config settings for optional cloud rendering (`KNOWVERSE_CLOUD_RENDERING_ENABLED=false`), tests (`backend/tests/test_rendering_infrastructure.py`), and `documentation/PHASE_8_REPORT.md`.
+
+### Notes
+- No new Python dependencies were added. Live Blender/FFmpeg execution remains pending tool installation.
+
 ## [0.1.0] — Phase 7: Cinematic Video Composition (Partial — Live Export Pending FFmpeg) (2026-12-30)
 
 ### Added

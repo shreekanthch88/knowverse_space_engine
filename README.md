@@ -11,18 +11,19 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 7 — Cinematic Video Composition (PARTIAL — modular engine & mocked contract tests pass; live MP4 export pending FFmpeg install; live Blender render verification pending for Phases 4–5).**
+**Phase 8 — Rendering Infrastructure (implemented & verified at code/API level; live Blender/FFmpeg verification remains open for Phases 4, 5, 7).**
 
 Implemented so far:
-- **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings (`.env.example`), text/JSON logging, consistent JSON error handling with `X-Request-ID`, strict Pydantic v2 project/scene schemas, and health endpoints.
-- **Phase 2 — Project & Scene Manager:** Versioned JSON file persistence with atomic writes and immutable revision snapshots (`history/v0001.json`, ...), project CRUD, scene insertion/update/deletion/reordering with automatic contiguous timeline reflow, asset licensing reference CRUD, project validation diagnostics, and REST APIs under `/api/v1/projects`.
-- **Phase 3 — Scientific Template Framework:** Declarative `TemplateManifest` and typed parameter schemas, common `ScientificTemplate` ABC interface, versioned `TemplateManager` with recursive `manifest.json` discovery and restricted `templates.` entrypoint loading, REST APIs under `/api/v1/templates`, and starter template `astronomy/black_hole_basic` v1.0.0.
-- **Phase 4 — Blender 3D Engine (Partial — live render pending):** Engine-agnostic `scene_builder/` primitives, headless `BlenderAdapter`, `RenderOutputManager`, `render_scene.py` (`bpy`) worker script, black-hole `SceneSpec` translator, and `/api/v1/engines/blender/*`. **Blender not installed.**
-- **Phase 5 — Animation and Camera Controller (Partial — rendered animation pending):** Deterministic easing functions, keyframe/track models, parametric trajectories, `AnimationController`, `CameraController`, black-hole animation helper, and `bpy` keyframe hooks.
-- **Phase 6 — 2D Motion Graphics Engine:** Safe XML-escaped programmatic SVG generator (`engines/motion_graphics/`) and `/api/v1/engines/motion-graphics/*` REST APIs.
-- **Phase 7 — Cinematic Video Composition (Partial — live MP4 export pending):** Modular FFmpeg composition engine (`engines/video_composition/`), clip sequencing & transition `xfade` filtergraph, narration/music/SFX audio sync & `amix`, vertical `9:16` / horizontal `16:9` export presets, FFprobe media inspection, honest `503 FFMPEG_NOT_AVAILABLE`, and `/api/v1/engines/composition/*` APIs. **FFmpeg/FFprobe not installed.**
+- **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings, logging, JSON error handling, Pydantic project/scene schemas, health endpoints.
+- **Phase 2 — Project & Scene Manager:** Versioned JSON repository, project CRUD, scene ordering/timeline reflow, asset licensing refs, validation report, `/api/v1/projects`.
+- **Phase 3 — Scientific Template Framework:** `TemplateManifest`, `ScientificTemplate` ABC, versioned `TemplateManager`, `/api/v1/templates`, starter template `astronomy/black_hole_basic` v1.0.0.
+- **Phase 4 — Blender 3D Engine (Partial — live render pending):** `scene_builder/` primitives, `BlenderAdapter`, `render_scene.py`, `/api/v1/engines/blender/*`. **Blender not installed.**
+- **Phase 5 — Animation & Camera Controller (Partial — rendered animation pending):** easing, keyframes, trajectories, `AnimationController`, `CameraController`, `bpy` hooks.
+- **Phase 6 — 2D Motion Graphics Engine:** programmatic SVG engine (`engines/motion_graphics/`) and `/api/v1/engines/motion-graphics/*`.
+- **Phase 7 — Cinematic Video Composition (Partial — live MP4 export pending):** FFmpeg filtergraph, adapter, `9:16`/`16:9` presets, `/api/v1/engines/composition/*`. **FFmpeg/FFprobe not installed.**
+- **Phase 8 — Rendering Infrastructure:** Preview/Standard/High-Quality render profiles, pluggable `RenderBackendAdapter`, `LocalBlenderRenderAdapter`, approval-gated `OptionalCloudRenderAdapter` (disabled by default; blocks unpaid/unapproved jobs), persistent JSON `RenderJobQueue` (`queued`/`running`/`completed`/`failed`/`cancelled` + retries), pure-stdlib host CPU/RAM/disk monitor, and `/api/v1/rendering/*` APIs.
 
-**Not yet implemented (planned for later phases):** rendering infrastructure/profiles/queue (Phase 8), media QC (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
+**Not yet implemented (planned for later phases):** quality control (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
 
 ---
 
@@ -105,6 +106,11 @@ knowverse_science_engine/
 │   ├── blender/                 # BlenderAdapter, output manager, translator & bpy worker script
 │   ├── motion_graphics/         # Programmatic SVG schemas, XML builder & exporter
 │   └── video_composition/       # FFmpeg filtergraph, adapter, export presets & service
+├── rendering/
+│   ├── profiles/                # Preview, Standard & High Quality render profiles
+│   ├── adapters/                # Abstract, LocalBlender & approval-gated OptionalCloud adapters
+│   ├── queue/                   # Persistent atomic JSON render job queue & retry manager
+│   └── resources.py             # Pure-stdlib CPU/RAM/disk monitor & advisories
 ├── templates/
 │   ├── base.py                  # Common ScientificTemplate ABC interface
 │   └── astronomy/
@@ -129,7 +135,7 @@ knowverse_science_engine/
 | 5 | Animation and Camera Controller | Partial — deterministic tests pass; rendered animation pending Blender |
 | 6 | 2D Motion Graphics Engine | Complete at code/test level (visual 3D overlay check pending Blender) |
 | 7 | Cinematic Video Composition | Partial — code & mocked tests pass; live MP4 export pending FFmpeg |
-| 8 | Rendering Infrastructure | Pending |
+| 8 | Rendering Infrastructure | Complete at code/API level (live render backends pending install) |
 | 9 | Quality Control | Pending |
 | 10 | React Production Dashboard | Pending |
 | 11 | Scientific Template Library | Pending |

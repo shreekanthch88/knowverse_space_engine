@@ -14,6 +14,8 @@
 - Only one starter template (`astronomy/black_hole_basic` v1.0.0) exists; it is marked `reviewed: false`.
 - **Phase 7 live-export blocker:** `ffmpeg` and `ffprobe` are **not installed** on this host (`ffmpeg_available: false`, `ffprobe_available: false`). Live MP4 export and FFprobe inspection remain unverified until FFmpeg is installed.
 - Note: `overlay_svg_path` on `VideoClipSpec` is stored as metadata for future SVG rasterization + overlay compositing once FFmpeg + a rasterizer (or Blender) are installed.
+- **Optional cloud rendering:** Disabled by default; no live cloud provider SDK/connector is implemented yet (`CLOUD_PROVIDER_NOT_CONNECTED` even if approved).
+- **Live RAM observation:** Measured `3.8 GB` total / `0.31 GB` available (`91%` used) during Phase 8 check; only `preview` profile is recommended locally.
 - No frontend dashboard yet (Phase 10).
 - Local development host has ~4 GB RAM; default `python` on PATH is 3.10.8, so commands must use `.venv` / `py -3.12`.
 - Pytest reports one third-party deprecation warning: `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` Tests pass cleanly (`16 passed`); migrating the dev dependency to `httpx2` can be evaluated in Phase 2 after verifying compatibility.

@@ -22,6 +22,8 @@ def test_settings(tmp_path: Path) -> Settings:
         api_prefix="/api/v1",
         projects_dir=tmp_path / "projects",
         assets_dir=tmp_path / "assets",
+        renders_dir=tmp_path / "renders",
+        exports_dir=tmp_path / "exports",
     )
 
 

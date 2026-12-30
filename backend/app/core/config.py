@@ -54,6 +54,9 @@ class Settings(BaseSettings):
     ffmpeg_executable: str | None = Field(default=None)
     ffprobe_executable: str | None = Field(default=None)
     ffmpeg_timeout_seconds: int = Field(default=300, ge=10, le=7200)
+    cloud_rendering_enabled: bool = Field(default=False)
+    cloud_provider_name: str | None = Field(default=None)
+    cloud_estimated_cost_usd: float = Field(default=0.0, ge=0.0)
 
     @field_validator("api_prefix")
     @classmethod
