@@ -11,18 +11,13 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 1 — Repository Foundation** (implemented; pending owner review and approval before Phase 2).
+**Phase 2 — Project and Scene Manager** (implemented and verified; pending owner review and approval before Phase 3).
 
-Phase 1 provides only the tested foundation:
-- Python 3.12+ isolated environment & `pyproject.toml`
-- FastAPI application skeleton with root metadata and `/health` endpoints
-- Environment-based configuration (`.env.example`, Pydantic Settings)
-- Structured logging and consistent JSON error handling with `X-Request-ID`
-- Strict Pydantic v2 schemas for projects, scenes, timing, transitions, asset licensing references, and scientific disclosure metadata
-- Pytest test suite verifying API endpoints, configuration, logging, error handling, and schema validation
-- Baseline architecture, blueprint comparison, dependency, decision, changelog, and known-issues documentation
+Implemented so far:
+- **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings (`.env.example`), text/JSON logging, consistent JSON error handling with `X-Request-ID`, strict Pydantic v2 project/scene schemas, and health endpoints.
+- **Phase 2 — Project & Scene Manager:** Versioned JSON file persistence with atomic writes and immutable revision snapshots (`history/v0001.json`, ...), project CRUD, scene insertion/update/deletion/reordering with automatic contiguous timeline reflow, asset licensing reference CRUD, project validation diagnostics, and REST APIs under `/api/v1/projects`.
 
-**Not yet implemented (planned for later phases):** Blender 3D rendering, scientific simulation engines, 2D motion graphics, FFmpeg composition, Remotion evaluation, cloud rendering, React dashboard, or production template library.
+**Not yet implemented (planned for later phases):** scientific template framework/registry (Phase 3), Blender 3D rendering (Phase 4), animation/camera controller (Phase 5), 2D motion graphics (Phase 6), FFmpeg composition (Phase 7), rendering infrastructure (Phase 8), media QC (Phase 9), React dashboard (Phase 10), template library (Phase 11), and final release packaging (Phase 12).
 
 ---
 
@@ -80,7 +75,7 @@ Verify the endpoints:
 
 ---
 
-## Repository Structure (Phase 1)
+## Repository Structure (Through Phase 2)
 
 Folders are created progressively as each phase requires them — no empty placeholder trees.
 
@@ -89,10 +84,12 @@ knowverse_science_engine/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # FastAPI factory & entry point
-│   │   ├── api/                 # API routers and health endpoint
+│   │   ├── api/                 # API routers, dependencies, health & project routes
 │   │   ├── core/                # Config, logging, exceptions & error handlers
-│   │   └── schemas/             # Pydantic project, scene & shared schemas
-│   └── tests/                   # Pytest fixtures, API tests & schema tests
+│   │   ├── repositories/        # Atomic, versioned JSON project repository
+│   │   ├── schemas/             # Pydantic project, scene & API request/response schemas
+│   │   └── services/            # Project & scene manager service layer
+│   └── tests/                   # Pytest fixtures, API, repository & schema tests
 ├── documentation/               # Architecture, roadmap, ADRs, reports & logs
 ├── .env.example                 # Safe sample environment variables
 ├── .gitignore
@@ -106,8 +103,8 @@ knowverse_science_engine/
 
 | Phase | Name | Status |
 |---|---|---|
-| 1 | Repository Foundation | In review (awaiting owner approval) |
-| 2 | Project and Scene Manager | Pending |
+| 1 | Repository Foundation | Approved (`phase-1-foundation`) |
+| 2 | Project and Scene Manager | In review (awaiting owner approval) |
 | 3 | Scientific Template Framework | Pending |
 | 4 | Blender 3D Engine | Pending |
 | 5 | Animation and Camera Controller | Pending |

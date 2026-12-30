@@ -2,6 +2,19 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 2: Project and Scene Manager (2026-12-30)
+
+### Added
+- Versioned JSON persistence repository (`backend/app/repositories/project_repository.py`) with atomic file writes, path-traversal and Windows reserved-name guards, corrupt-JSON error handling, and immutable revision snapshots (`history/v0001.json`, ...).
+- Project and Scene Manager service (`backend/app/services/project_service.py`) handling project CRUD, revision history, scene insertion/update/deletion/reordering with contiguous timeline reflow, asset licensing references, and validation diagnostics.
+- Phase 2 API request/response schemas (`backend/app/schemas/project_api.py`).
+- Dependency providers (`backend/app/api/deps.py`) and REST endpoints under `/api/v1/projects` (`backend/app/api/projects.py`).
+- Repository unit tests (`backend/tests/test_projects_repository.py`) and API integration tests (`backend/tests/test_projects_api.py`).
+- Phase 2 completion report (`documentation/PHASE_2_REPORT.md`).
+
+### Notes
+- No new runtime or dev dependencies were added in Phase 2.
+
 ## [0.1.0] — Phase 1: Repository Foundation (2026-12-30)
 
 ### Added
