@@ -2,6 +2,21 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0-alpha.1] — Phase 12: Final Integration and Release (2026-12-30)
+
+### Added
+- Full end-to-end backend workflow integration test (`backend/tests/test_end_to_end_integration.py`).
+- Live browser E2E smoke test across Dashboard, Templates, Motion Graphics, Projects, and Quality Control.
+- Release checklist (`documentation/RELEASE_CHECKLIST.md`) and final Phase 12 report (`documentation/PHASE_12_RELEASE_REPORT.md`).
+
+### Fixed (Caught by Live Browser E2E Test)
+- Cleared sidebar `Active Project` immediately when deleting the currently selected project (`frontend/src/App.tsx`, `DashboardViews.tsx`).
+- Adjusted black-hole SVG legend position, label pill height, and subtext contrast to prevent overlap (`engines/motion_graphics/svg_builder.py`).
+- Added `min-width: 0` on `.card` and `min-height: 36px` on `<input type="color">` for cleaner narrow-viewport layout (`frontend/src/styles.css`).
+
+### Audits
+- `pytest`: **76 passed, 1 warning**. `pip check`: no broken requirements. `npm audit --omit=dev`: **0 vulnerabilities**. Security/Cinematic Skills isolation scan: clean.
+
 ## [0.1.0] — Phase 11: Scientific Template Library (2026-12-30)
 
 ### Added

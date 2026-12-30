@@ -22,6 +22,7 @@ interface SharedCtx {
   refreshProjects: () => Promise<void>;
   activeProject: ProjectResponse | null;
   selectProject: (projectId: string) => Promise<void>;
+  clearActiveProject: () => void;
 }
 
 export const DashboardOverview: React.FC<{
@@ -191,6 +192,9 @@ export const ProjectsView: React.FC<{
     try {
       await api.deleteProject(pid);
       await ctx.refreshProjects();
+      if (ctx.activeProject?.project.project_id === pid) {
+        ctx.clearActiveProject();
+      }
       ctx.notify("ok", `Deleted project '${pid}'.`);
     } catch (err) {
       ctx.notify("error", String(err));

@@ -84,25 +84,25 @@ def _render_label(item: ScientificLabelElement) -> str:
     max_len = max(len(item.text), len(item.subtext or ""))
     pad_x = 18.0
     pill_w = max(120.0, max_len * style.font_size * 0.56 + pad_x * 2)
-    pill_h = style.font_size * (2.5 if item.subtext else 1.75)
+    pill_h = style.font_size * (2.85 if item.subtext else 1.85)
     parts = [f'<g id="{_esc(item.element_id)}">']
     parts.append(_animation_tags(item.animation))
     if item.badge_color:
         stroke_attr = f' stroke="{item.border_color}" stroke-width="2"' if item.border_color else ""
         parts.append(
             f'<rect x="{item.x:.1f}" y="{item.y:.1f}" width="{pill_w:.1f}" height="{pill_h:.1f}" '
-            f'rx="10" fill="{item.badge_color}" fill-opacity="0.82"{stroke_attr} />'
+            f'rx="10" fill="{item.badge_color}" fill-opacity="0.86"{stroke_attr} />'
         )
     parts.append(
-        f'<text x="{item.x + pad_x:.1f}" y="{item.y + style.font_size * 1.15:.1f}" '
+        f'<text x="{item.x + pad_x:.1f}" y="{item.y + style.font_size * 1.18:.1f}" '
         f'font-family="{_esc(style.font_family)}" font-size="{style.font_size:.1f}" '
         f'font-weight="{style.font_weight}" fill="{style.color}">{_esc(item.text)}</text>'
     )
     if item.subtext:
         parts.append(
-            f'<text x="{item.x + pad_x:.1f}" y="{item.y + style.font_size * 2.0:.1f}" '
+            f'<text x="{item.x + pad_x:.1f}" y="{item.y + style.font_size * 2.25:.1f}" '
             f'font-family="{_esc(style.font_family)}" font-size="{max(14.0, style.font_size * 0.68):.1f}" '
-            f'fill="#94A3B8">{_esc(item.subtext)}</text>'
+            f'fill="#CBD5E1">{_esc(item.subtext)}</text>'
         )
     parts.append("</g>")
     return "\n  ".join(parts)
@@ -367,14 +367,14 @@ def build_black_hole_overlay_spec(
                 element_id="legend-main",
                 title="Visual Key",
                 x=round(70 * sx, 1),
-                y=round(1540 * sy, 1),
-                width=max(180.0, round(360 * sx, 1)),
+                y=round(1450 * sy, 1),
+                width=max(200.0, round(380 * sx, 1)),
                 items=[
                     LegendItem(label="Accretion Disk (Stylized)", color="#FF9A3C"),
                     LegendItem(label="Event Horizon Reference", color="#38BDF8"),
                     LegendItem(label="Curved Space-Time Grid", color="#60A5FA"),
                 ],
-                animation=ElementAnimation(effect="fade_in", start_seconds=1.4, duration_seconds=0.7),
+                animation=ElementAnimation(effect="fade_in", start_seconds=0.6, duration_seconds=0.5),
             )
         ],
         footer_disclaimer="ILLUSTRATIVE SCIENTIFIC VISUALISATION — NOT OBSERVATIONAL FOOTAGE",

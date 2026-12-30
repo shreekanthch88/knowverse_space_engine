@@ -123,7 +123,11 @@ export default function App() {
     void loadAll();
   }, [notify]);
 
-  const ctx = { notify, refreshProjects, activeProject, selectProject };
+  const clearActiveProject = useCallback(() => {
+    setActiveProject(null);
+  }, []);
+
+  const ctx = { notify, refreshProjects, activeProject, selectProject, clearActiveProject };
   const currentTabLabel = TABS.find((t) => t.id === tab)?.label ?? "Dashboard";
 
   return (

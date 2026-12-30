@@ -166,6 +166,14 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 18px;
+  min-width: 0;
+}
+
+input[type="color"] {
+  min-height: 36px;
+  padding: 2px 4px;
+  width: 100%;
+  cursor: pointer;
 }
 
 .card h3 {

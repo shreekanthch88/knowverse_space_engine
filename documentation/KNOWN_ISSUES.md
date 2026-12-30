@@ -16,6 +16,6 @@
 - Note: `overlay_svg_path` on `VideoClipSpec` is stored as metadata for future SVG rasterization + overlay compositing once FFmpeg + a rasterizer (or Blender) are installed.
 - **Optional cloud rendering:** Disabled by default; no live cloud provider SDK/connector is implemented yet (`CLOUD_PROVIDER_NOT_CONNECTED` even if approved).
 - **Live RAM observation:** Measured `3.8 GB` total / `0.31 GB` available (`91%` used) during Phase 8 check; only `preview` profile is recommended locally.
-- **Dashboard note:** `frontend/` TypeScript type-check and production Vite build passed (`dist/`); interactive end-to-end browser testing against a live backend server is planned for Phase 12.
+- **Dashboard note:** Live browser E2E smoke test passed across Dashboard, Templates, Motion Graphics, Projects, and Quality Control; minor layout/state defects caught and fixed in Phase 12 (`v0.1.0-alpha.1`). Remaining narrow-viewport polish on the 7-column Projects table scrolls horizontally cleanly via `.table-wrap`.
 - Local development host has ~4 GB RAM; default `python` on PATH is 3.10.8, so commands must use `.venv` / `py -3.12`.
 - Pytest reports one third-party deprecation warning: `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` Tests pass cleanly (`16 passed`); migrating the dev dependency to `httpx2` can be evaluated in Phase 2 after verifying compatibility.

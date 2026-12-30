@@ -11,7 +11,7 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 11 — Scientific Template Library (implemented & verified: 8 templates across 4 families, all `reviewed: false` pending human scientific review; live Blender/FFmpeg/E2E browser checks retained for Phase 12).**
+**All 12 phases implemented — Pre-Release Alpha `v0.1.0-alpha.1` (honestly retaining open live Blender, live FFmpeg, human scientific review, and license decisions — see [documentation/RELEASE_CHECKLIST.md](documentation/RELEASE_CHECKLIST.md)).**
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings, logging, JSON error handling, Pydantic project/scene schemas, health endpoints.
@@ -26,7 +26,7 @@ Implemented so far:
 - **Phase 10 — React Production Dashboard:** Lightweight React 19 + Vite 6 + TypeScript 5 studio interface (`frontend/`) with 10 live API-wired modules.
 - **Phase 11 — Scientific Template Library:** 8 reusable, documented, independently tested templates (`astronomy/black_hole_basic`, `astronomy/solar_system`, `astronomy/planetary_motion`, `biology/dna_helix`, `biology/cell_structure`, `physics/atomic_structure`, `physics/gravity_relativity`, `chemistry/molecular_reactions`). Each separates scientific calculations from visual hints, cites assumptions/units/sources/limitations, and stays `reviewed: false` pending human review.
 
-**Not yet implemented (final phase):** Final Integration, E2E browser testing, dependency/license audit, and release packaging (Phase 12).
+**Not yet verified (open `v1.0.0` blockers):** real Blender renders (Phases 4–5), visual overlay check on a real 3D frame (Phase 6), live FFmpeg MP4 export (Phase 7), human scientific review of all 8 templates (Phase 11), and repository `LICENSE` selection.
 
 ---
 
@@ -152,7 +152,7 @@ knowverse_science_engine/
 | 9 | Quality Control | Complete at code/test level (real Blender/FFmpeg media pending) |
 | 10 | React Production Dashboard | Complete (TS typecheck & Vite production build verified) |
 | 11 | Scientific Template Library | Complete at code/test level (8 templates; human sci review pending) |
-| 12 | Final Integration and Release | Pending |
+| 12 | Final Integration and Release | Complete (`v0.1.0-alpha.1` pre-release; open blockers documented) |
 
 See [documentation/ARCHITECTURE.md](documentation/ARCHITECTURE.md) for the full modular destination architecture and governance rules.
 
