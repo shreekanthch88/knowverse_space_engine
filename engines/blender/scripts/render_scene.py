@@ -296,6 +296,59 @@ def _configure_render(render_spec: dict[str, Any], output_dir: Path) -> str:
     return engine_used
 
 
+def _apply_track_keyframes(obj: Any, track: dict[str, Any]) -> None:
+    prop = track["property"]
+    for kf in track.get("keyframes", []):
+        frame = int(kf["frame"])
+        val = kf["value"]
+        if prop == "location":
+            obj.location = (float(val[0]), float(val[1]), float(val[2]))
+            obj.keyframe_insert(data_path="location", frame=frame)
+        elif prop == "rotation_degrees":
+            obj.rotation_euler = (
+                math.radians(float(val[0])),
+                math.radians(float(val[1])),
+                math.radians(float(val[2])),
+            )
+            obj.keyframe_insert(data_path="rotation_euler", frame=frame)
+        elif prop == "scale":
+            obj.scale = (float(val[0]), float(val[1]), float(val[2]))
+            obj.keyframe_insert(data_path="scale", frame=frame)
+        elif prop == "lens_mm" and hasattr(obj, "data") and hasattr(obj.data, "lens"):
+            obj.data.lens = float(val)
+            obj.data.keyframe_insert(data_path="lens", frame=frame)
+
+
+def _apply_animations(
+    animation_specs: list[dict[str, Any]],
+    camera_anim: dict[str, Any] | None,
+) -> None:
+    for obj_anim in animation_specs:
+        obj = bpy.data.objects.get(obj_anim["object_name"])
+        if obj is None:
+            continue
+        for track in obj_anim.get("tracks", []):
+            _apply_track_keyframes(obj, track)
+
+    if camera_anim:
+        cam_obj = bpy.data.objects.get(camera_anim.get("camera_name", "MainCamera"))
+        if cam_obj is not None:
+            loc_track = camera_anim.get("location_track")
+            if loc_track:
+                _apply_track_keyframes(cam_obj, loc_track)
+            lens_track = camera_anim.get("lens_track")
+            if lens_track:
+                _apply_track_keyframes(cam_obj, lens_track)
+            tracked_name = camera_anim.get("tracking_object_name")
+            if tracked_name:
+                target_obj = bpy.data.objects.get(tracked_name)
+                if target_obj is not None:
+                    constraint = cam_obj.constraints.new(type="TRACK_TO")
+                    constraint.target = target_obj
+                    constraint.track_axis = "TRACK_NEGATIVE_Z"
+                    constraint.up_axis = "UP_Y"
+
+
 def main() -> None:
     args = _parse_args()
     spec_path = Path(args.spec).resolve()
@@ -310,6 +363,7 @@ def main() -> None:
     _build_objects(spec.get("objects", []), materials)
     _build_lights(spec.get("lights", []))
     _build_camera(spec.get("camera", {}))
+    _apply_animations(spec.get("animations", []), spec.get("camera_animation"))
     engine_used = _configure_render(spec.get("render", {}), output_dir)
 
     if args.save_blend:

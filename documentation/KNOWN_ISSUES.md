@@ -5,9 +5,9 @@
 2. **GitHub remote:** Local Git repository initialized at `D:\knowverse_science_engine`; no GitHub remote created or pushed yet.
 3. **Reference video for black-hole PoC:** Mentioned in Master Instruction, not yet provided in this workspace. Needed before Phase 4/6/11 visual design.
 
-## Technical Limitations (Expected / Blocked at Phase 4)
-- **Phase 4 blocker:** Blender is **not installed** on this host (`available: false`). Live low-resolution 3D rendering has **not** been executed or verified. Note disk space before installing: `C:` has `5.93 GB` free, `D:` has `55.72 GB` free, and RAM is ~4 GB (prefer portable Blender on `D:\` if installing locally).
-- `engines/blender/scripts/render_scene.py` has been syntax-checked via `ast.parse` only; runtime execution inside Blender (`bpy`) remains unverified until Blender is installed.
+## Technical Limitations (Expected / Pending at Phase 5)
+- **Phases 4 & 5 live-render blocker:** Blender is **not installed** on this host (`available: false`). Neither the Phase 4 low-res static render nor the Phase 5 short animated render has been executed or inspected. Note disk space before installing: `C:` has `5.93 GB` free, `D:` has `55.72 GB` free, and RAM is ~4 GB (prefer portable Blender on `D:\` if installing locally).
+- `engines/blender/scripts/render_scene.py` (including Phase 5 keyframe/tracking hooks) has been syntax-checked via `ast.parse` only; runtime execution inside Blender (`bpy`) remains unverified until Blender is installed.
 - File-based JSON storage has no multi-process file locking yet (single-writer local workflow; acceptable for current phase).
 - `GET /health` still reports `"phase": "phase_1_foundation"` to avoid churning the Phase 1 health test until a dedicated status/version bump strategy is approved.
 - `get_template_manager` currently re-scans `templates/` on each request (fast for a small template library; caching can be added if the library grows significantly in Phase 11).

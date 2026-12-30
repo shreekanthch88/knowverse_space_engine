@@ -109,6 +109,8 @@ class SceneSpec(BaseModel):
     objects: list[dict[str, Any]] = Field(default_factory=list)
     lights: list[dict[str, Any]] = Field(default_factory=list)
     camera: dict[str, Any]
+    animations: list[dict[str, Any]] = Field(default_factory=list)
+    camera_animation: dict[str, Any] | None = Field(default=None)
     render: RenderOutputConfig = Field(default_factory=RenderOutputConfig)
     metadata: dict[str, Any] = Field(default_factory=dict)
 
@@ -127,10 +129,23 @@ class SceneSpec(BaseModel):
             raise ValueError("light names must be unique")
 
         valid_materials = set(mat_names)
+        valid_objects = set(obj_names)
         for obj in self.objects:
             mat_ref = obj.get("material_name")
             if mat_ref is not None and mat_ref not in valid_materials:
                 raise ValueError(
                     f"object '{obj.get('name')}' references unknown material '{mat_ref}'"
+                )
+        for anim in self.animations:
+            target_obj = anim.get("object_name")
+            if target_obj is not None and target_obj not in valid_objects:
+                raise ValueError(
+                    f"animation references unknown object '{target_obj}'"
+                )
+        if self.camera_animation is not None:
+            tracked = self.camera_animation.get("tracking_object_name")
+            if tracked is not None and tracked not in valid_objects:
+                raise ValueError(
+                    f"camera_animation references unknown tracking object '{tracked}'"
                 )
         return self

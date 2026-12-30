@@ -5,7 +5,14 @@ from __future__ import annotations
 from typing import Any
 
 from backend.app.schemas.common import RenderProfile
-from scene_builder.camera_manager import CameraSpec
+from scene_builder.animation_manager import (
+    AnimationController,
+    CircularOrbitTrajectory,
+    EasingType,
+    ObjectAnimationSpec,
+    ScenePlaybackTiming,
+)
+from scene_builder.camera_manager import CameraController, CameraSpec
 from scene_builder.lighting_manager import (
     LightKind,
     LightSpec,
@@ -209,4 +216,58 @@ def build_black_hole_scene_spec(
             "representation_level": "approximate_simulation",
             "labels": list(template_scene_config.get("labels", [])),
         },
+    )
+
+
+def attach_black_hole_animation(
+    spec: SceneSpec,
+    *,
+    duration_seconds: float = 5.0,
+    fps: int = 24,
+) -> SceneSpec:
+    """Attach deterministic disk spin, orbiting body trajectory, and camera reveal to a black-hole SceneSpec."""
+    timing = ScenePlaybackTiming(fps=fps, duration_seconds=duration_seconds, frame_start=1)
+    anim_ctrl = AnimationController(timing)
+    cam_ctrl = CameraController(timing)
+
+    object_names = {obj["name"] for obj in spec.objects}
+    animations: list[ObjectAnimationSpec] = []
+
+    if "AccretionDisk" in object_names:
+        animations.append(
+            ObjectAnimationSpec(
+                object_name="AccretionDisk",
+                tracks=[anim_ctrl.spin_track(axis="z", start_degrees=0.0, end_degrees=180.0, easing=EasingType.LINEAR)],
+            )
+        )
+
+    if "OrbitingTestBody" in object_names:
+        body_obj = next(obj for obj in spec.objects if obj["name"] == "OrbitingTestBody")
+        orbit_r = max(2.0, abs(float(body_obj.get("transform", {}).get("location", {}).get("x", 4.5))))
+        orbit_track = anim_ctrl.track_from_trajectory(
+            CircularOrbitTrajectory(radius=orbit_r, start_angle_degrees=0.0, end_angle_degrees=360.0),
+            sample_step=max(1, timing.frame_count // 24),
+        )
+        animations.append(ObjectAnimationSpec(object_name="OrbitingTestBody", tracks=[orbit_track]))
+
+    camera_anim = cam_ctrl.orbit_reveal(
+        camera_name=spec.camera.get("name", "MainCamera"),
+        radius=14.5,
+        height_offset=5.2,
+        start_angle_degrees=-95.0,
+        end_angle_degrees=-35.0,
+        lens_start_mm=34.0,
+        lens_end_mm=42.0,
+        sample_step=max(1, timing.frame_count // 20),
+    )
+
+    updated_render = spec.render.model_copy(
+        update={"fps": fps, "frame_start": timing.frame_start, "frame_end": timing.frame_end}
+    )
+    return spec.model_copy(
+        update={
+            "render": updated_render,
+            "animations": [a.model_dump() for a in animations],
+            "camera_animation": camera_anim.model_dump(),
+        }
     )

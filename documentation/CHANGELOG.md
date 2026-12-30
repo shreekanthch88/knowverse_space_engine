@@ -2,6 +2,19 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 5: Animation and Camera Controller (Partial — Rendered Verification Pending) (2026-12-30)
+
+### Added
+- `scene_builder/animation_manager/`: deterministic easing curves (`easing.py`), keyframe & track validation/evaluation (`keyframes.py`), parametric 3D trajectories (`trajectories.py`), and `AnimationController` with frame-accurate `ScenePlaybackTiming` (`controller.py`).
+- `scene_builder/camera_manager/paths.py`: `CameraAnimationSpec` and `CameraController` (`orbit_reveal`, `dolly_zoom`, trajectory tracking & lens zoom).
+- Extended `SceneSpec` (`scene_builder/scene_spec.py`) with validated optional `animations` and `camera_animation` fields.
+- Added `attach_black_hole_animation` helper (`engines/blender/scene_translator.py`) and keyframe/constraint application in `engines/blender/scripts/render_scene.py` (syntax-checked only).
+- Deterministic unit tests (`backend/tests/test_animation_controller.py`) and Phase 5 report (`documentation/PHASE_5_REPORT.md`).
+
+### Notes
+- No new Python dependencies were added.
+- Rendered animation verification remains open alongside Phase 4 (Blender not installed).
+
 ## [0.1.0] — Phase 4: Blender 3D Engine (Partial — Code Complete, Live Render Pending) (2026-12-30)
 
 ### Added
