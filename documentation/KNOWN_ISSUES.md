@@ -5,12 +5,13 @@
 2. **GitHub remote:** Local Git repository initialized at `D:\knowverse_science_engine`; no GitHub remote created or pushed yet.
 3. **Reference video for black-hole PoC:** Mentioned in Master Instruction, not yet provided in this workspace. Needed before Phase 4/6/11 visual design.
 
-## Technical Limitations (Expected at Phase 3)
+## Technical Limitations (Expected / Blocked at Phase 4)
+- **Phase 4 blocker:** Blender is **not installed** on this host (`available: false`). Live low-resolution 3D rendering has **not** been executed or verified. Note disk space before installing: `C:` has `5.93 GB` free, `D:` has `55.72 GB` free, and RAM is ~4 GB (prefer portable Blender on `D:\` if installing locally).
+- `engines/blender/scripts/render_scene.py` has been syntax-checked via `ast.parse` only; runtime execution inside Blender (`bpy`) remains unverified until Blender is installed.
 - File-based JSON storage has no multi-process file locking yet (single-writer local workflow; acceptable for current phase).
 - `GET /health` still reports `"phase": "phase_1_foundation"` to avoid churning the Phase 1 health test until a dedicated status/version bump strategy is approved.
 - `get_template_manager` currently re-scans `templates/` on each request (fast for a small template library; caching can be added if the library grows significantly in Phase 11).
-- Only one starter template (`astronomy/black_hole_basic` v1.0.0) exists; it outputs declarative configuration only and is marked `reviewed: false`.
-- No 3D rendering capability yet — Blender integration is Phase 4.
+- Only one starter template (`astronomy/black_hole_basic` v1.0.0) exists; it is marked `reviewed: false`.
 - No 2D motion graphics or video composition yet (Phases 6–7).
 - No frontend dashboard yet (Phase 10).
 - Local development host has ~4 GB RAM; default `python` on PATH is 3.10.8, so commands must use `.venv` / `py -3.12`.

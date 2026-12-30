@@ -11,14 +11,15 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 3 — Scientific Template Framework** (implemented and verified; pending owner review and approval before Phase 4).
+**Phase 4 — Blender 3D Engine (PARTIAL — awaiting Blender installation for live render verification).**
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings (`.env.example`), text/JSON logging, consistent JSON error handling with `X-Request-ID`, strict Pydantic v2 project/scene schemas, and health endpoints.
 - **Phase 2 — Project & Scene Manager:** Versioned JSON file persistence with atomic writes and immutable revision snapshots (`history/v0001.json`, ...), project CRUD, scene insertion/update/deletion/reordering with automatic contiguous timeline reflow, asset licensing reference CRUD, project validation diagnostics, and REST APIs under `/api/v1/projects`.
-- **Phase 3 — Scientific Template Framework:** Declarative `TemplateManifest` and typed parameter schemas, common `ScientificTemplate` ABC interface, versioned `TemplateManager` with recursive `manifest.json` discovery and restricted `templates.` entrypoint loading, REST APIs under `/api/v1/templates`, and starter template `astronomy/black_hole_basic` v1.0.0 (declarative config only; no rendering engine yet).
+- **Phase 3 — Scientific Template Framework:** Declarative `TemplateManifest` and typed parameter schemas, common `ScientificTemplate` ABC interface, versioned `TemplateManager` with recursive `manifest.json` discovery and restricted `templates.` entrypoint loading, REST APIs under `/api/v1/templates`, and starter template `astronomy/black_hole_basic` v1.0.0.
+- **Phase 4 — Blender 3D Engine (Adapter Implemented; Live Render Pending):** Engine-agnostic `scene_builder/` primitives (objects, camera, lighting, materials, `SceneSpec`), headless `BlenderAdapter` with honest availability detection and `503 BLENDER_NOT_AVAILABLE`, `RenderOutputManager`, `render_scene.py` (`bpy`) worker script, black-hole `SceneSpec` translator, and `/api/v1/engines/blender/{status,black-hole/plan,black-hole/render}` endpoints. **No real 3D render has been executed yet because Blender is not installed on this host.**
 
-**Not yet implemented (planned for later phases):** Blender 3D rendering (Phase 4), animation/camera controller (Phase 5), 2D motion graphics (Phase 6), FFmpeg composition (Phase 7), rendering infrastructure (Phase 8), media QC (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
+**Not yet implemented (planned for later phases):** animation/camera controller (Phase 5), 2D motion graphics (Phase 6), FFmpeg composition (Phase 7), rendering infrastructure (Phase 8), media QC (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
 
 ---
 
@@ -76,7 +77,7 @@ Verify the endpoints:
 
 ---
 
-## Repository Structure (Through Phase 3)
+## Repository Structure (Through Phase 4)
 
 Folders are created progressively as each phase requires them — no empty placeholder trees.
 
@@ -85,12 +86,19 @@ knowverse_science_engine/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # FastAPI factory & entry point
-│   │   ├── api/                 # API routers, deps, health, project & template routes
+│   │   ├── api/                 # Health, project, template & blender routes
 │   │   ├── core/                # Config, logging, exceptions & error handlers
 │   │   ├── repositories/        # Atomic, versioned JSON project repository
 │   │   ├── schemas/             # Pydantic project, scene, template & API schemas
 │   │   └── services/            # ProjectManager & TemplateManager services
-│   └── tests/                   # Pytest fixtures, API, repo, schema & template tests
+│   └── tests/                   # Unit & integration tests (mocked Blender contract)
+├── scene_builder/
+│   ├── scene_spec.py            # Engine-agnostic SceneSpec & render output config
+│   ├── object_manager/          # Procedural primitive object specs
+│   ├── camera_manager/          # Camera look-at specs
+│   └── lighting_manager/        # Lights, materials & world specs
+├── engines/
+│   └── blender/                 # BlenderAdapter, output manager, translator & bpy worker script
 ├── templates/
 │   ├── base.py                  # Common ScientificTemplate ABC interface
 │   └── astronomy/
@@ -110,8 +118,8 @@ knowverse_science_engine/
 |---|---|---|
 | 1 | Repository Foundation | Approved (`phase-1-foundation`) |
 | 2 | Project and Scene Manager | Approved (`phase-2-project-scene-manager`) |
-| 3 | Scientific Template Framework | In review (awaiting owner approval) |
-| 4 | Blender 3D Engine | Pending |
+| 3 | Scientific Template Framework | Approved (`phase-3-template-framework`) |
+| 4 | Blender 3D Engine | Partial — code & tests pass; live render blocked (Blender not installed) |
 | 5 | Animation and Camera Controller | Pending |
 | 6 | 2D Motion Graphics Engine | Pending |
 | 7 | Cinematic Video Composition | Pending |

@@ -2,6 +2,20 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 4: Blender 3D Engine (Partial — Code Complete, Live Render Pending) (2026-12-30)
+
+### Added
+- Engine-agnostic `scene_builder/` package (`scene_spec.py`, `object_manager/primitives.py`, `camera_manager/camera.py`, `lighting_manager/lights.py`).
+- Headless Blender adapter (`engines/blender/adapter.py`), output manager (`engines/blender/output_manager.py`), black-hole scene translator (`engines/blender/scene_translator.py`), and standalone `bpy` worker script (`engines/blender/scripts/render_scene.py`).
+- Blender config settings (`KNOWVERSE_RENDERS_DIR`, `KNOWVERSE_BLENDER_EXECUTABLE`, `KNOWVERSE_BLENDER_TIMEOUT_SECONDS`) and REST endpoints `/api/v1/engines/blender/{status,black-hole/plan,black-hole/render}`.
+- Unit and mocked-subprocess contract tests (`backend/tests/test_scene_builder.py`, `backend/tests/test_blender_adapter.py`).
+- Updated `pyproject.toml` package discovery to include `scene_builder*` and `engines*`.
+- Phase 4 report (`documentation/PHASE_4_REPORT.md`) documenting missing local Blender installation and host disk/RAM constraints.
+
+### Notes
+- No new Python dependencies were added.
+- Live headless Blender rendering is **NOT yet verified** (Blender is not installed on this machine).
+
 ## [0.1.0] — Phase 3: Scientific Template Framework (2026-12-30)
 
 ### Added
