@@ -2,6 +2,18 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 6: 2D Motion Graphics Engine (2026-12-30)
+
+### Added
+- Programmatic SVG motion graphics engine (`engines/motion_graphics/{schemas,svg_builder,exporter}.py`): typography, title cards, scientific labels, callout arrows, legends, 2D line graphs, node-edge diagrams, animated SMIL elements (`fade_in`, `slide_up`, `draw_in`), transition graphics (`fade_black`, `wipe_horizontal`, `iris_open`), and XML/XSS escaping.
+- Resolution-aligned black-hole overlay builder (`build_black_hole_overlay_spec`) supporting `1080×1920` and `540×960` preview scaling.
+- Safe disk exporter with path-traversal guards.
+- REST endpoints (`backend/app/api/motion_graphics.py`): `POST /api/v1/engines/motion-graphics/render-svg` and `GET /api/v1/engines/motion-graphics/black-hole/overlay`.
+- Unit and API tests (`backend/tests/test_motion_graphics.py`) and Phase 6 report (`documentation/PHASE_6_REPORT.md`).
+
+### Notes
+- No new Python dependencies were added. Visual alignment check over a real rendered Blender frame remains pending Blender installation (Phases 4 & 5).
+
 ## [0.1.0] — Phase 5: Animation and Camera Controller (Partial — Rendered Verification Pending) (2026-12-30)
 
 ### Added

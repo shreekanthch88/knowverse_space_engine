@@ -12,7 +12,7 @@
 - `GET /health` still reports `"phase": "phase_1_foundation"` to avoid churning the Phase 1 health test until a dedicated status/version bump strategy is approved.
 - `get_template_manager` currently re-scans `templates/` on each request (fast for a small template library; caching can be added if the library grows significantly in Phase 11).
 - Only one starter template (`astronomy/black_hole_basic` v1.0.0) exists; it is marked `reviewed: false`.
-- No 2D motion graphics or video composition yet (Phases 6–7).
+- No video composition yet (Phase 7 — requires checking FFmpeg availability).
 - No frontend dashboard yet (Phase 10).
 - Local development host has ~4 GB RAM; default `python` on PATH is 3.10.8, so commands must use `.venv` / `py -3.12`.
 - Pytest reports one third-party deprecation warning: `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` Tests pass cleanly (`16 passed`); migrating the dev dependency to `httpx2` can be evaluated in Phase 2 after verifying compatibility.
