@@ -11,6 +11,8 @@ from backend.app.repositories.project_repository import ProjectRepository
 from backend.app.services.project_service import ProjectService
 from backend.app.services.template_service import TemplateManager
 from engines.blender.adapter import BlenderAdapter
+from engines.video_composition.ffmpeg_adapter import FFmpegAdapter
+from engines.video_composition.service import VideoCompositionService
 
 
 def get_project_repository(
@@ -45,3 +47,15 @@ def get_blender_adapter(
         output_dir=settings.renders_dir,
         timeout_seconds=settings.blender_timeout_seconds,
     )
+
+
+def get_video_composition_service(
+    settings: Settings = Depends(get_settings),
+) -> VideoCompositionService:
+    """Provide the modular FFmpeg video composition service."""
+    adapter = FFmpegAdapter(
+        ffmpeg_executable=settings.ffmpeg_executable,
+        ffprobe_executable=settings.ffprobe_executable,
+        timeout_seconds=settings.ffmpeg_timeout_seconds,
+    )
+    return VideoCompositionService(adapter=adapter, exports_dir=settings.exports_dir)

@@ -2,6 +2,16 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 7: Cinematic Video Composition (Partial — Live Export Pending FFmpeg) (2026-12-30)
+
+### Added
+- Modular FFmpeg composition engine (`engines/video_composition/{schemas,filtergraph,ffmpeg_adapter,service}.py`): clip sequencing, `xfade`/`concat` transitions, audio delay/volume/fade/mix sync, vertical `9:16` & horizontal `16:9` low-resource preview and standard export presets, FFprobe media inspection, and honest `503 FFMPEG_NOT_AVAILABLE`.
+- Config settings (`KNOWVERSE_EXPORTS_DIR`, `KNOWVERSE_FFMPEG_EXECUTABLE`, `KNOWVERSE_FFPROBE_EXECUTABLE`, `KNOWVERSE_FFMPEG_TIMEOUT_SECONDS`) and REST endpoints `/api/v1/engines/composition/{status,presets,plan,export}`.
+- Unit and mocked-subprocess contract tests (`backend/tests/test_video_composition.py`) and Phase 7 report (`documentation/PHASE_7_REPORT.md`).
+
+### Notes
+- No new Python dependencies were added. Live MP4 export remains pending FFmpeg/FFprobe installation.
+
 ## [0.1.0] — Phase 6: 2D Motion Graphics Engine (2026-12-30)
 
 ### Added

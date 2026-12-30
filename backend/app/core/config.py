@@ -48,8 +48,12 @@ class Settings(BaseSettings):
     assets_dir: Path = Field(default=Path("assets"))
     templates_dir: Path = Field(default=Path("templates"))
     renders_dir: Path = Field(default=Path("renders"))
+    exports_dir: Path = Field(default=Path("exports"))
     blender_executable: str | None = Field(default=None)
     blender_timeout_seconds: int = Field(default=300, ge=10, le=7200)
+    ffmpeg_executable: str | None = Field(default=None)
+    ffprobe_executable: str | None = Field(default=None)
+    ffmpeg_timeout_seconds: int = Field(default=300, ge=10, le=7200)
 
     @field_validator("api_prefix")
     @classmethod
@@ -62,7 +66,7 @@ class Settings(BaseSettings):
             cleaned = cleaned.rstrip("/")
         return cleaned
 
-    @field_validator("projects_dir", "assets_dir", "templates_dir", "renders_dir")
+    @field_validator("projects_dir", "assets_dir", "templates_dir", "renders_dir", "exports_dir")
     @classmethod
     def validate_relative_storage_path(cls, value: Path) -> Path:
         """Reject empty or parent-traversal storage paths."""

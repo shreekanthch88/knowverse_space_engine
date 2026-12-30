@@ -11,17 +11,18 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 6 — 2D Motion Graphics Engine (implemented & verified via SVG XML/bounds/API tests; visual alignment over a real Blender frame pending Blender install).**
+**Phase 7 — Cinematic Video Composition (PARTIAL — modular engine & mocked contract tests pass; live MP4 export pending FFmpeg install; live Blender render verification pending for Phases 4–5).**
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings (`.env.example`), text/JSON logging, consistent JSON error handling with `X-Request-ID`, strict Pydantic v2 project/scene schemas, and health endpoints.
 - **Phase 2 — Project & Scene Manager:** Versioned JSON file persistence with atomic writes and immutable revision snapshots (`history/v0001.json`, ...), project CRUD, scene insertion/update/deletion/reordering with automatic contiguous timeline reflow, asset licensing reference CRUD, project validation diagnostics, and REST APIs under `/api/v1/projects`.
 - **Phase 3 — Scientific Template Framework:** Declarative `TemplateManifest` and typed parameter schemas, common `ScientificTemplate` ABC interface, versioned `TemplateManager` with recursive `manifest.json` discovery and restricted `templates.` entrypoint loading, REST APIs under `/api/v1/templates`, and starter template `astronomy/black_hole_basic` v1.0.0.
-- **Phase 4 — Blender 3D Engine (Partial — live render pending):** Engine-agnostic `scene_builder/` primitives, headless `BlenderAdapter`, `RenderOutputManager`, `render_scene.py` (`bpy`) worker script, black-hole `SceneSpec` translator, and `/api/v1/engines/blender/{status,black-hole/plan,black-hole/render}`. **No real 3D render has been executed yet (Blender not installed).**
-- **Phase 5 — Animation and Camera Controller (Partial — rendered animation pending):** Deterministic easing functions, keyframe/track models, parametric trajectories (linear, circular/elliptical orbit, cubic Bezier), `AnimationController`, `CameraController`, black-hole animation helper, and `bpy` keyframe hooks.
-- **Phase 6 — 2D Motion Graphics Engine:** Safe XML-escaped programmatic SVG generator (`engines/motion_graphics/`) for typography, titles, scientific labels, callout arrows, legends, graphs, node-edge diagrams, animated SMIL elements, transition graphics, resolution-scaled black-hole overlay, safe disk exporter, and `/api/v1/engines/motion-graphics/*` REST APIs.
+- **Phase 4 — Blender 3D Engine (Partial — live render pending):** Engine-agnostic `scene_builder/` primitives, headless `BlenderAdapter`, `RenderOutputManager`, `render_scene.py` (`bpy`) worker script, black-hole `SceneSpec` translator, and `/api/v1/engines/blender/*`. **Blender not installed.**
+- **Phase 5 — Animation and Camera Controller (Partial — rendered animation pending):** Deterministic easing functions, keyframe/track models, parametric trajectories, `AnimationController`, `CameraController`, black-hole animation helper, and `bpy` keyframe hooks.
+- **Phase 6 — 2D Motion Graphics Engine:** Safe XML-escaped programmatic SVG generator (`engines/motion_graphics/`) and `/api/v1/engines/motion-graphics/*` REST APIs.
+- **Phase 7 — Cinematic Video Composition (Partial — live MP4 export pending):** Modular FFmpeg composition engine (`engines/video_composition/`), clip sequencing & transition `xfade` filtergraph, narration/music/SFX audio sync & `amix`, vertical `9:16` / horizontal `16:9` export presets, FFprobe media inspection, honest `503 FFMPEG_NOT_AVAILABLE`, and `/api/v1/engines/composition/*` APIs. **FFmpeg/FFprobe not installed.**
 
-**Not yet implemented (planned for later phases):** FFmpeg composition (Phase 7), rendering infrastructure (Phase 8), media QC (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
+**Not yet implemented (planned for later phases):** rendering infrastructure/profiles/queue (Phase 8), media QC (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
 
 ---
 
@@ -102,7 +103,8 @@ knowverse_science_engine/
 │   └── animation_manager/       # Easing, keyframes, trajectories & AnimationController
 ├── engines/
 │   ├── blender/                 # BlenderAdapter, output manager, translator & bpy worker script
-│   └── motion_graphics/         # Programmatic SVG schemas, XML builder & exporter
+│   ├── motion_graphics/         # Programmatic SVG schemas, XML builder & exporter
+│   └── video_composition/       # FFmpeg filtergraph, adapter, export presets & service
 ├── templates/
 │   ├── base.py                  # Common ScientificTemplate ABC interface
 │   └── astronomy/
@@ -125,8 +127,8 @@ knowverse_science_engine/
 | 3 | Scientific Template Framework | Approved (`phase-3-template-framework`) |
 | 4 | Blender 3D Engine | Partial — code & tests pass; live render pending (Blender not installed) |
 | 5 | Animation and Camera Controller | Partial — deterministic tests pass; rendered animation pending Blender |
-| 6 | 2D Motion Graphics Engine | Implemented (SVG verified; visual overlay on 3D frame pending Blender) |
-| 7 | Cinematic Video Composition | Pending |
+| 6 | 2D Motion Graphics Engine | Complete at code/test level (visual 3D overlay check pending Blender) |
+| 7 | Cinematic Video Composition | Partial — code & mocked tests pass; live MP4 export pending FFmpeg |
 | 8 | Rendering Infrastructure | Pending |
 | 9 | Quality Control | Pending |
 | 10 | React Production Dashboard | Pending |
