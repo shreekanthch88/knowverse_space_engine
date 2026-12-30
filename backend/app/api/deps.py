@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fastapi import Depends
 
 from backend.app.core.config import Settings, get_settings
 from backend.app.repositories.project_repository import ProjectRepository
 from backend.app.services.project_service import ProjectService
+from backend.app.services.template_service import TemplateManager
 
 
 def get_project_repository(
@@ -21,3 +24,12 @@ def get_project_service(
 ) -> ProjectService:
     """Provide the Project & Scene Manager service."""
     return ProjectService(repository=repository)
+
+
+def get_template_manager(
+    settings: Settings = Depends(get_settings),
+) -> TemplateManager:
+    """Discover and return the Scientific Template Manager rooted at templates_dir."""
+    manager = TemplateManager()
+    manager.discover_from_directory(Path(settings.templates_dir))
+    return manager

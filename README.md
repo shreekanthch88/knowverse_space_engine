@@ -11,13 +11,14 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 2 — Project and Scene Manager** (implemented and verified; pending owner review and approval before Phase 3).
+**Phase 3 — Scientific Template Framework** (implemented and verified; pending owner review and approval before Phase 4).
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings (`.env.example`), text/JSON logging, consistent JSON error handling with `X-Request-ID`, strict Pydantic v2 project/scene schemas, and health endpoints.
 - **Phase 2 — Project & Scene Manager:** Versioned JSON file persistence with atomic writes and immutable revision snapshots (`history/v0001.json`, ...), project CRUD, scene insertion/update/deletion/reordering with automatic contiguous timeline reflow, asset licensing reference CRUD, project validation diagnostics, and REST APIs under `/api/v1/projects`.
+- **Phase 3 — Scientific Template Framework:** Declarative `TemplateManifest` and typed parameter schemas, common `ScientificTemplate` ABC interface, versioned `TemplateManager` with recursive `manifest.json` discovery and restricted `templates.` entrypoint loading, REST APIs under `/api/v1/templates`, and starter template `astronomy/black_hole_basic` v1.0.0 (declarative config only; no rendering engine yet).
 
-**Not yet implemented (planned for later phases):** scientific template framework/registry (Phase 3), Blender 3D rendering (Phase 4), animation/camera controller (Phase 5), 2D motion graphics (Phase 6), FFmpeg composition (Phase 7), rendering infrastructure (Phase 8), media QC (Phase 9), React dashboard (Phase 10), template library (Phase 11), and final release packaging (Phase 12).
+**Not yet implemented (planned for later phases):** Blender 3D rendering (Phase 4), animation/camera controller (Phase 5), 2D motion graphics (Phase 6), FFmpeg composition (Phase 7), rendering infrastructure (Phase 8), media QC (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
 
 ---
 
@@ -75,7 +76,7 @@ Verify the endpoints:
 
 ---
 
-## Repository Structure (Through Phase 2)
+## Repository Structure (Through Phase 3)
 
 Folders are created progressively as each phase requires them — no empty placeholder trees.
 
@@ -84,12 +85,16 @@ knowverse_science_engine/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py              # FastAPI factory & entry point
-│   │   ├── api/                 # API routers, dependencies, health & project routes
+│   │   ├── api/                 # API routers, deps, health, project & template routes
 │   │   ├── core/                # Config, logging, exceptions & error handlers
 │   │   ├── repositories/        # Atomic, versioned JSON project repository
-│   │   ├── schemas/             # Pydantic project, scene & API request/response schemas
-│   │   └── services/            # Project & scene manager service layer
-│   └── tests/                   # Pytest fixtures, API, repository & schema tests
+│   │   ├── schemas/             # Pydantic project, scene, template & API schemas
+│   │   └── services/            # ProjectManager & TemplateManager services
+│   └── tests/                   # Pytest fixtures, API, repo, schema & template tests
+├── templates/
+│   ├── base.py                  # Common ScientificTemplate ABC interface
+│   └── astronomy/
+│       └── black_hole_basic/    # Starter manifest.json, template.py & README.md
 ├── documentation/               # Architecture, roadmap, ADRs, reports & logs
 ├── .env.example                 # Safe sample environment variables
 ├── .gitignore
@@ -104,8 +109,8 @@ knowverse_science_engine/
 | Phase | Name | Status |
 |---|---|---|
 | 1 | Repository Foundation | Approved (`phase-1-foundation`) |
-| 2 | Project and Scene Manager | In review (awaiting owner approval) |
-| 3 | Scientific Template Framework | Pending |
+| 2 | Project and Scene Manager | Approved (`phase-2-project-scene-manager`) |
+| 3 | Scientific Template Framework | In review (awaiting owner approval) |
 | 4 | Blender 3D Engine | Pending |
 | 5 | Animation and Camera Controller | Pending |
 | 6 | 2D Motion Graphics Engine | Pending |

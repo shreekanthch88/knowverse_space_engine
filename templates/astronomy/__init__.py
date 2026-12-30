@@ -1,0 +1,1 @@
+"""Astronomy scientific templates."""

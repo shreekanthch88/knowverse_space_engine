@@ -1,0 +1,145 @@
+{
+  "template_id": "astronomy/black_hole_basic",
+  "version": "1.0.0",
+  "name": "Black Hole Basic Visualisation (Illustrative)",
+  "description": "Starter template producing declarative scientific and visual parameters for a Schwarzschild-inspired black-hole scene with accretion disk, illustrative gravitational lensing ring, curved space-time grid, and optional orbiting body. Produces configuration data only (rendering arrives in Phase 4).",
+  "subject_family": "astronomy",
+  "supported_output_modes": [
+    "scientific_animation",
+    "cinematic_educational_video"
+  ],
+  "supported_render_profiles": [
+    "preview",
+    "standard",
+    "high_quality"
+  ],
+  "parameters": [
+    {
+      "name": "mass_solar",
+      "label": "Black Hole Mass",
+      "description": "Non-rotating black hole mass used to calculate the textbook Schwarzschild radius.",
+      "param_type": "float",
+      "unit": "solar_masses",
+      "required": false,
+      "default": 10.0,
+      "min_value": 3.0,
+      "max_value": 1000.0
+    },
+    {
+      "name": "accretion_disk_radius_rg",
+      "label": "Accretion Disk Outer Radius",
+      "description": "Illustrative outer radius of the accretion disk expressed in gravitational radii (r_g = G*M/c^2).",
+      "param_type": "float",
+      "unit": "gravitational_radii",
+      "required": false,
+      "default": 12.0,
+      "min_value": 4.0,
+      "max_value": 40.0
+    },
+    {
+      "name": "disk_glow_intensity",
+      "label": "Accretion Disk Glow Intensity",
+      "description": "Artistic relative emissive strength for the accretion disk shader.",
+      "param_type": "float",
+      "unit": "normalized",
+      "required": false,
+      "default": 1.2,
+      "min_value": 0.1,
+      "max_value": 5.0
+    },
+    {
+      "name": "show_spacetime_grid",
+      "label": "Show Curved Space-Time Grid",
+      "description": "Toggle the illustrative embedding diagram grid beneath the black hole.",
+      "param_type": "boolean",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "show_lensing_ring",
+      "label": "Show Gravitational Lensing Ring",
+      "description": "Toggle the stylized gravitational lensing halo representation.",
+      "param_type": "boolean",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "orbiting_body_enabled",
+      "label": "Enable Orbiting Test Body",
+      "description": "Include an illustrative orbiting marker and trajectory path.",
+      "param_type": "boolean",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "camera_preset",
+      "label": "Camera Movement Preset",
+      "description": "High-level framing trajectory hint for the Phase 5 camera controller.",
+      "param_type": "enum",
+      "required": false,
+      "default": "orbit_reveal",
+      "choices": [
+        "orbit_reveal",
+        "equatorial_glide",
+        "polar_overview"
+      ]
+    },
+    {
+      "name": "accent_color",
+      "label": "Accretion Disk Accent Color",
+      "description": "Primary warm emissive tint in 6-digit hex notation.",
+      "param_type": "color_hex",
+      "required": false,
+      "default": "#FF9A3C"
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "approximate_simulation",
+    "assumptions": [
+      "Schwarzschild (non-rotating, uncharged) metric used solely for computing reference radius r_s = 2GM/c^2.",
+      "Innermost stable circular orbit (ISCO) reference noted at 3 * r_s (6 * r_g).",
+      "Accretion disk appearance, glow intensity, lensing ring, and curved space-time grid are stylized visual aids."
+    ],
+    "units": [
+      "solar_masses (M_sun)",
+      "kilometers (km)",
+      "gravitational_radii (r_g)"
+    ],
+    "sources": [
+      "Schwarzschild radius formula: r_s = 2GM/c^2 (general relativity textbook standard).",
+      "CODATA / IAU nominal solar mass parameter GM_sun ~ 1.3271244e20 m^3 s^-2."
+    ],
+    "limitations": [
+      "Not a full GRMHD simulation or relativistic ray-traced renderer.",
+      "Does not model Kerr spin, Doppler beaming physics, or radiative transfer.",
+      "Curved space-time grid is an embedding analogy, not a literal 3D manifold."
+    ],
+    "reviewed": false,
+    "notes": "Starter Phase 3 template for verifying discovery, parameter validation, versioning, and declarative scene output. Requires scientific review before production release."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/astronomy/black_hole_basic",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true,
+    "notes": "No external third-party media assets bundled; commercial_use_allowed remains false until project license is finalized."
+  },
+  "recommended_duration_seconds": 15.0,
+  "recommended_fps": 30,
+  "labels": [
+    "Event Horizon (r_s, non-rotating model)",
+    "Accretion Disk (Illustrative)",
+    "Gravitational Lensing (Stylized)",
+    "Curved Space-Time Analogy"
+  ],
+  "tags": [
+    "astronomy",
+    "black-hole",
+    "relativity",
+    "poc",
+    "starter"
+  ],
+  "entrypoint": "templates.astronomy.black_hole_basic.template:BlackHoleBasicTemplate"
+}

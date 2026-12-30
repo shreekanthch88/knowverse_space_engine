@@ -46,6 +46,7 @@ class Settings(BaseSettings):
 
     projects_dir: Path = Field(default=Path("projects"))
     assets_dir: Path = Field(default=Path("assets"))
+    templates_dir: Path = Field(default=Path("templates"))
 
     @field_validator("api_prefix")
     @classmethod
@@ -58,7 +59,7 @@ class Settings(BaseSettings):
             cleaned = cleaned.rstrip("/")
         return cleaned
 
-    @field_validator("projects_dir", "assets_dir")
+    @field_validator("projects_dir", "assets_dir", "templates_dir")
     @classmethod
     def validate_relative_storage_path(cls, value: Path) -> Path:
         """Reject empty or parent-traversal storage paths."""

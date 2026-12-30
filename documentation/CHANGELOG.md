@@ -2,6 +2,21 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 3: Scientific Template Framework (2026-12-30)
+
+### Added
+- Template framework schemas (`backend/app/schemas/template.py`): `TemplateManifest`, `TemplateParameterSpec`, `ParameterType`, `TemplateLicenseInfo`, `TemplateSummary`, `TemplateConfigureRequest`, `TemplateConfigurationResult`, and strict value validation (rejects bool-for-int, NaN/Inf, out-of-range, invalid hex colors, invalid enums).
+- Common template interface (`templates/base.py`): `ScientificTemplate` ABC and `DeclarativeManifestTemplate` fallback wrapper.
+- Versioned `TemplateManager` service (`backend/app/services/template_service.py`) supporting registration, recursive `manifest.json` discovery, restricted `templates.` entrypoint loading, semantic version selection, filtering, and parameter configuration.
+- REST endpoints under `/api/v1/templates` (`backend/app/api/templates.py`).
+- Starter illustrative template `astronomy/black_hole_basic` v1.0.0 (`templates/astronomy/black_hole_basic/{manifest.json,template.py,README.md}`) computing textbook Schwarzschild reference radii and emitting engine-agnostic declarative scene configs (no Blender rendering).
+- Added `KNOWVERSE_TEMPLATES_DIR` setting (`backend/app/core/config.py`, `.env.example`) and updated `pyproject.toml` package discovery to include `templates*`.
+- Unit and API tests (`backend/tests/test_templates.py`, `backend/tests/test_templates_api.py`).
+- Phase 3 completion report (`documentation/PHASE_3_REPORT.md`).
+
+### Notes
+- No new runtime or dev dependencies were added in Phase 3.
+
 ## [0.1.0] — Phase 2: Project and Scene Manager (2026-12-30)
 
 ### Added

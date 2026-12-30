@@ -35,6 +35,15 @@ from backend.app.schemas.scene import (
     SceneTransition,
     TransitionType,
 )
+from backend.app.schemas.template import (
+    ParameterType,
+    TemplateConfigurationResult,
+    TemplateConfigureRequest,
+    TemplateLicenseInfo,
+    TemplateManifest,
+    TemplateParameterSpec,
+    TemplateSummary,
+)
 
 __all__ = [
     "AppInfoResponse",
@@ -43,6 +52,7 @@ __all__ = [
     "ErrorResponse",
     "HealthResponse",
     "OutputMode",
+    "ParameterType",
     "ProjectCreateRequest",
     "ProjectResolution",
     "ProjectResponse",
@@ -62,6 +72,12 @@ __all__ = [
     "SceneUpdateRequest",
     "ScientificDisclosure",
     "SubjectFamily",
+    "TemplateConfigurationResult",
+    "TemplateConfigureRequest",
+    "TemplateLicenseInfo",
+    "TemplateManifest",
+    "TemplateParameterSpec",
+    "TemplateSummary",
     "TransitionType",
     "ValidationIssue",
 ]

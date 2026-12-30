@@ -5,10 +5,11 @@
 2. **GitHub remote:** Local Git repository initialized at `D:\knowverse_science_engine`; no GitHub remote created or pushed yet.
 3. **Reference video for black-hole PoC:** Mentioned in Master Instruction, not yet provided in this workspace. Needed before Phase 4/6/11 visual design.
 
-## Technical Limitations (Expected at Phase 2)
+## Technical Limitations (Expected at Phase 3)
 - File-based JSON storage has no multi-process file locking yet (single-writer local workflow; acceptable for current phase).
 - `GET /health` still reports `"phase": "phase_1_foundation"` to avoid churning the Phase 1 health test until a dedicated status/version bump strategy is approved.
-- No scientific template registry or discovery yet (Phase 3).
+- `get_template_manager` currently re-scans `templates/` on each request (fast for a small template library; caching can be added if the library grows significantly in Phase 11).
+- Only one starter template (`astronomy/black_hole_basic` v1.0.0) exists; it outputs declarative configuration only and is marked `reviewed: false`.
 - No 3D rendering capability yet — Blender integration is Phase 4.
 - No 2D motion graphics or video composition yet (Phases 6–7).
 - No frontend dashboard yet (Phase 10).

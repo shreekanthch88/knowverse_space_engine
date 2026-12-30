@@ -23,7 +23,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["backend*"]
+include = ["backend*", "templates*"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
