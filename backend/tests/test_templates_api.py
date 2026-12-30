@@ -17,7 +17,14 @@ def test_list_and_filter_templates(client: TestClient) -> None:
     assert filtered.status_code == status.HTTP_200_OK
     assert [i["template_id"] for i in filtered.json()] == ["astronomy/black_hole_basic"]
 
-    empty = client.get("/api/v1/templates", params={"subject_family": "biology"})
+    biology = client.get("/api/v1/templates", params={"subject_family": "biology"})
+    assert biology.status_code == status.HTTP_200_OK
+    assert {i["template_id"] for i in biology.json()} == {
+        "biology/cell_structure",
+        "biology/dna_helix",
+    }
+
+    empty = client.get("/api/v1/templates", params={"subject_family": "earth_science"})
     assert empty.status_code == status.HTTP_200_OK
     assert empty.json() == []
 

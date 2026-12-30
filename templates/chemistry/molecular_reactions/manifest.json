@@ -1,0 +1,64 @@
+{
+  "template_id": "chemistry/molecular_reactions",
+  "version": "1.0.0",
+  "name": "Molecular Reactions & Energy Profile (Schematic)",
+  "description": "Provides atom-balanced stoichiometry, standard enthalpy sign, and schematic reaction-coordinate activation barrier data for classic introductory chemical reactions.",
+  "subject_family": "chemistry",
+  "parameters": [
+    {
+      "name": "reaction_preset",
+      "label": "Balanced Reaction Preset",
+      "description": "Select a verified introductory stoichiometric equation.",
+      "param_type": "enum",
+      "default": "water_synthesis",
+      "choices": [
+        "water_synthesis",
+        "methane_combustion",
+        "acid_base_neutralization"
+      ]
+    },
+    {
+      "name": "show_energy_profile",
+      "label": "Show Energy Profile Diagram",
+      "description": "Include schematic reactants -> transition state -> products energy curve.",
+      "param_type": "boolean",
+      "default": true
+    },
+    {
+      "name": "molar_scale",
+      "label": "Stoichiometric Multiplier",
+      "description": "Positive integer scale applied to balanced equation coefficients.",
+      "param_type": "integer",
+      "default": 1,
+      "min_value": 1,
+      "max_value": 10
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "scientific_fact",
+    "assumptions": [
+      "Balanced stoichiometric equations verify conservation of atoms on both sides.",
+      "Standard enthalpy signs reported under typical introductory conditions (298 K)."
+    ],
+    "units": ["moles (mol)", "kJ/mol (approx)"],
+    "sources": ["Introductory general chemistry balanced equations and approximate standard reaction enthalpies."],
+    "limitations": [
+      "Visual transition-state barrier curve is schematic and omits multi-step elementary mechanisms, catalysts, and exact quantum potential-energy surfaces."
+    ],
+    "reviewed": false,
+    "notes": "Atom balance verified programmatically; human chemistry review still pending."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/chemistry/molecular_reactions",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 12.0,
+  "recommended_fps": 30,
+  "labels": ["Reactants", "Transition State (Schematic)", "Products", "Atoms Conserved"],
+  "tags": ["chemistry", "molecules", "reactions", "stoichiometry"],
+  "entrypoint": "templates.chemistry.molecular_reactions.template:MolecularReactionsTemplate"
+}

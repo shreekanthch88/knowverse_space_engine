@@ -1,0 +1,67 @@
+{
+  "template_id": "biology/cell_structure",
+  "version": "1.0.0",
+  "name": "Eukaryotic Animal Cell Structure (Cutaway)",
+  "description": "Declarative cutaway model of a generalized eukaryotic animal cell with typical organelle scale estimates and toggleable organelle layers.",
+  "subject_family": "biology",
+  "parameters": [
+    {
+      "name": "cell_diameter_um",
+      "label": "Nominal Cell Diameter",
+      "description": "Approximate diameter of a generalized animal cell in micrometers.",
+      "param_type": "float",
+      "unit": "micrometers",
+      "default": 20.0,
+      "min_value": 10.0,
+      "max_value": 100.0
+    },
+    {
+      "name": "show_mitochondria",
+      "label": "Show Mitochondria",
+      "description": "Toggle mitochondrial organelle instances.",
+      "param_type": "boolean",
+      "default": true
+    },
+    {
+      "name": "show_er_golgi",
+      "label": "Show ER & Golgi Apparatus",
+      "description": "Toggle endoplasmic reticulum and Golgi layers.",
+      "param_type": "boolean",
+      "default": true
+    },
+    {
+      "name": "cutaway_mode",
+      "label": "Cutaway Section Style",
+      "description": "Select visual cross-section framing.",
+      "param_type": "enum",
+      "default": "quarter_cutaway",
+      "choices": ["quarter_cutaway", "half_section"]
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "artistic_representation",
+    "assumptions": [
+      "Generalized animal eukaryotic cell cutaway (typical diameter ~10–30 micrometers; nucleus ~5–10 micrometers)."
+    ],
+    "units": ["micrometers (um)"],
+    "sources": ["Standard introductory cell biology textbook organelle scale ranges."],
+    "limitations": [
+      "Real cells vary dramatically in shape, organelle density, and specialization; cytoplasm is densely crowded rather than mostly empty space."
+    ],
+    "reviewed": false,
+    "notes": "Stylized educational cutaway; pending human biology review."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/biology/cell_structure",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 14.0,
+  "recommended_fps": 30,
+  "labels": ["Plasma Membrane", "Nucleus", "Mitochondria", "Endoplasmic Reticulum", "Golgi Apparatus"],
+  "tags": ["biology", "cell", "organelles", "anatomy"],
+  "entrypoint": "templates.biology.cell_structure.template:CellStructureTemplate"
+}

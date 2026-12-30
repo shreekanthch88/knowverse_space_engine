@@ -1,0 +1,62 @@
+{
+  "template_id": "biology/dna_helix",
+  "version": "1.0.0",
+  "name": "B-DNA Double Helix (Stylized Educational Model)",
+  "description": "Generates complementary A-T / G-C base-pair geometry hints and canonical B-DNA dimensions (diameter ~2.0 nm, pitch ~3.4 nm, ~10.5 bp/turn).",
+  "subject_family": "biology",
+  "parameters": [
+    {
+      "name": "sequence_strand",
+      "label": "Coding Strand Sequence (A/T/G/C)",
+      "description": "Nucleotide sequence used to derive complementary base pairs.",
+      "param_type": "string",
+      "default": "ATGCGATCGTAC",
+      "min_length": 4,
+      "max_length": 40
+    },
+    {
+      "name": "show_hydrogen_bonds",
+      "label": "Show Hydrogen Bond Indicators",
+      "description": "Indicate 2 H-bonds for A-T and 3 H-bonds for G-C pairs.",
+      "param_type": "boolean",
+      "default": true
+    },
+    {
+      "name": "rotation_turns",
+      "label": "Animation Spin Turns",
+      "description": "Number of full rotations around the helical axis.",
+      "param_type": "float",
+      "unit": "turns",
+      "default": 1.0,
+      "min_value": 0.25,
+      "max_value": 4.0
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "artistic_representation",
+    "assumptions": [
+      "Canonical B-DNA right-handed double helix (~2.0 nm diameter, ~3.4 nm pitch, ~10.5 base pairs per turn).",
+      "Watson-Crick pairing: A pairs with T (2 H-bonds), G pairs with C (3 H-bonds)."
+    ],
+    "units": ["nanometers (nm)", "base_pairs (bp)", "degrees"],
+    "sources": ["Canonical B-form DNA structural parameters from standard molecular biology references."],
+    "limitations": [
+      "Stylized ball-and-ribbon educational model; does not render full atomic van der Waals surfaces, major/minor groove asymmetry details, or hydration shell."
+    ],
+    "reviewed": false,
+    "notes": "Requires human biology review before educational publication."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/biology/dna_helix",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 12.0,
+  "recommended_fps": 30,
+  "labels": ["Sugar-Phosphate Backbone", "A-T Base Pair (2 H-bonds)", "G-C Base Pair (3 H-bonds)", "B-DNA ~3.4 nm Pitch"],
+  "tags": ["biology", "dna", "genetics", "helix"],
+  "entrypoint": "templates.biology.dna_helix.template:DnaHelixTemplate"
+}

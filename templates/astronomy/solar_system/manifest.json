@@ -1,0 +1,111 @@
+{
+  "template_id": "astronomy/solar_system",
+  "version": "1.0.0",
+  "name": "Solar System Orbital Overview (Scaled Visualisation)",
+  "description": "Generates scientific reference data (semi-major axes in AU and approximate Keplerian orbital periods in Earth years) separated from compressed visual radii for an 8-planet solar system scene.",
+  "subject_family": "astronomy",
+  "supported_output_modes": [
+    "scientific_animation",
+    "cinematic_educational_video"
+  ],
+  "supported_render_profiles": [
+    "preview",
+    "standard",
+    "high_quality"
+  ],
+  "parameters": [
+    {
+      "name": "planet_count",
+      "label": "Number of Planets",
+      "description": "How many major planets from Mercury outward to include (1–8).",
+      "param_type": "integer",
+      "required": false,
+      "default": 8,
+      "min_value": 1,
+      "max_value": 8
+    },
+    {
+      "name": "time_scale_years_per_sec",
+      "label": "Time Compression (Years/sec)",
+      "description": "Orbital simulation years represented per second of animation.",
+      "param_type": "float",
+      "unit": "years_per_second",
+      "required": false,
+      "default": 0.25,
+      "min_value": 0.05,
+      "max_value": 5.0
+    },
+    {
+      "name": "show_orbit_paths",
+      "label": "Show Orbit Rings",
+      "description": "Toggle visual elliptical/circular reference orbit rings.",
+      "param_type": "boolean",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "show_asteroid_belt",
+      "label": "Show Asteroid Belt Hint",
+      "description": "Toggle stylized main asteroid belt ring between Mars and Jupiter.",
+      "param_type": "boolean",
+      "required": false,
+      "default": true
+    },
+    {
+      "name": "distance_scale_mode",
+      "label": "Visual Distance Scaling",
+      "description": "Compress interplanetary distances for screen readability while keeping true AU in scientific_model.",
+      "param_type": "enum",
+      "required": false,
+      "default": "logarithmic_compressed",
+      "choices": [
+        "logarithmic_compressed",
+        "uniform_spaced"
+      ]
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "approximate_simulation",
+    "assumptions": [
+      "Coplanar circularized orbits used for visual overview.",
+      "Kepler's Third Law (T^2 = a^3) applied with nominal semi-major axes in AU and orbital periods in Julian years."
+    ],
+    "units": [
+      "astronomical_units (AU)",
+      "earth_years (yr)",
+      "degrees"
+    ],
+    "sources": [
+      "NASA Planetary Fact Sheet nominal semi-major axes (Mercury through Neptune)."
+    ],
+    "limitations": [
+      "Visual planet sizes and interplanetary distances are NOT to true scale simultaneously.",
+      "Orbital inclinations, eccentricities, moons, and planetary axial tilts are omitted."
+    ],
+    "reviewed": false,
+    "notes": "Separates true AU/year calculations from compressed visual coordinates. Pending human scientific review."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/astronomy/solar_system",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 16.0,
+  "recommended_fps": 30,
+  "labels": [
+    "Sun (Not to Scale)",
+    "Inner Rocky Planets",
+    "Outer Gas & Ice Giants",
+    "Distances Compressed for Visibility"
+  ],
+  "tags": [
+    "astronomy",
+    "solar-system",
+    "orbits",
+    "kepler"
+  ],
+  "entrypoint": "templates.astronomy.solar_system.template:SolarSystemTemplate"
+}

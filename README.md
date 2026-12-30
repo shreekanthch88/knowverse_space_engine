@@ -11,21 +11,22 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 10 — React Production Dashboard (implemented, TypeScript-checked & Vite-built cleanly; live Blender/FFmpeg verification remains open for Phases 4, 5, 7).**
+**Phase 11 — Scientific Template Library (implemented & verified: 8 templates across 4 families, all `reviewed: false` pending human scientific review; live Blender/FFmpeg/E2E browser checks retained for Phase 12).**
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings, logging, JSON error handling, Pydantic project/scene schemas, health endpoints.
 - **Phase 2 — Project & Scene Manager:** Versioned JSON repository, project CRUD, scene ordering/timeline reflow, asset licensing refs, validation report, `/api/v1/projects`.
-- **Phase 3 — Scientific Template Framework:** `TemplateManifest`, `ScientificTemplate` ABC, versioned `TemplateManager`, `/api/v1/templates`, starter template `astronomy/black_hole_basic` v1.0.0.
+- **Phase 3 — Scientific Template Framework:** `TemplateManifest`, `ScientificTemplate` ABC, versioned `TemplateManager`, `/api/v1/templates`.
 - **Phase 4 — Blender 3D Engine (Partial — live render pending):** `scene_builder/` primitives, `BlenderAdapter`, `render_scene.py`, `/api/v1/engines/blender/*`. **Blender not installed.**
 - **Phase 5 — Animation & Camera Controller (Partial — rendered animation pending):** easing, keyframes, trajectories, `AnimationController`, `CameraController`, `bpy` hooks.
 - **Phase 6 — 2D Motion Graphics Engine:** programmatic SVG engine (`engines/motion_graphics/`) and `/api/v1/engines/motion-graphics/*`.
 - **Phase 7 — Cinematic Video Composition (Partial — live MP4 export pending):** FFmpeg filtergraph, adapter, `9:16`/`16:9` presets, `/api/v1/engines/composition/*`. **FFmpeg/FFprobe not installed.**
-- **Phase 8 — Rendering Infrastructure:** Preview/Standard/High-Quality profiles, local & approval-gated cloud adapters, persistent JSON job queue, pure-stdlib CPU/RAM/disk monitor, `/api/v1/rendering/*`.
-- **Phase 9 — Quality Control:** Missing-frame & PNG black-frame detection, MP4 box integrity, WAV audio/silence check, A/V sync drift check, resolution/duration validation, render log inspection, scientific review checklist, asset licensing audit, `/api/v1/qc/projects/{project_id}/review`.
-- **Phase 10 — React Production Dashboard:** Lightweight React 19 + Vite 6 + TypeScript 5 studio interface (`frontend/`, 0 UI-framework bloat) with 10 live API-wired modules: Dashboard, Projects, Script & Scenes, Scientific Templates, Scene Config, Motion Graphics (live SVG preview), Rendering Queue, Quality Control, Export Centre, and History & Diagnostics.
+- **Phase 8 — Rendering Infrastructure:** Preview/Standard/High-Quality profiles, local & approval-gated cloud adapters, persistent JSON job queue, CPU/RAM/disk monitor, `/api/v1/rendering/*`.
+- **Phase 9 — Quality Control:** Missing-frame & PNG black-frame detection, MP4 box integrity, WAV audio/silence check, A/V sync drift check, render log inspection, scientific review checklist, asset licensing audit, `/api/v1/qc/projects/{project_id}/review`.
+- **Phase 10 — React Production Dashboard:** Lightweight React 19 + Vite 6 + TypeScript 5 studio interface (`frontend/`) with 10 live API-wired modules.
+- **Phase 11 — Scientific Template Library:** 8 reusable, documented, independently tested templates (`astronomy/black_hole_basic`, `astronomy/solar_system`, `astronomy/planetary_motion`, `biology/dna_helix`, `biology/cell_structure`, `physics/atomic_structure`, `physics/gravity_relativity`, `chemistry/molecular_reactions`). Each separates scientific calculations from visual hints, cites assumptions/units/sources/limitations, and stays `reviewed: false` pending human review.
 
-**Not yet implemented (planned for later phases):** expanded subject template library (Phase 11) and final release packaging (Phase 12).
+**Not yet implemented (final phase):** Final Integration, E2E browser testing, dependency/license audit, and release packaging (Phase 12).
 
 ---
 
@@ -150,7 +151,7 @@ knowverse_science_engine/
 | 8 | Rendering Infrastructure | Complete at code/API level (live render backends pending install) |
 | 9 | Quality Control | Complete at code/test level (real Blender/FFmpeg media pending) |
 | 10 | React Production Dashboard | Complete (TS typecheck & Vite production build verified) |
-| 11 | Scientific Template Library | Pending |
+| 11 | Scientific Template Library | Complete at code/test level (8 templates; human sci review pending) |
 | 12 | Final Integration and Release | Pending |
 
 See [documentation/ARCHITECTURE.md](documentation/ARCHITECTURE.md) for the full modular destination architecture and governance rules.

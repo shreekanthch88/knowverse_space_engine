@@ -2,6 +2,23 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 11: Scientific Template Library (2026-12-30)
+
+### Added
+- 7 new reusable scientific templates (each with `manifest.json`, `template.py`, `README.md`, scientific disclosure `reviewed: false`, and license record), implemented and verified one by one alongside existing `astronomy/black_hole_basic`:
+  - `astronomy/solar_system` v1.0.0
+  - `astronomy/planetary_motion` v1.0.0
+  - `biology/dna_helix` v1.0.0
+  - `biology/cell_structure` v1.0.0
+  - `physics/atomic_structure` v1.0.0
+  - `physics/gravity_relativity` v1.0.0
+  - `chemistry/molecular_reactions` v1.0.0
+- Independent tests for every template (`backend/tests/test_template_library.py`) and updated `backend/tests/test_templates_api.py` (now asserting `biology` returns its 2 templates and `earth_science` returns `[]`).
+- Phase 11 completion report (`documentation/PHASE_11_REPORT.md`).
+
+### Notes
+- No new dependencies added. All 8 templates remain `reviewed: false` pending human scientific review.
+
 ## [0.1.0] — Phase 10: React Production Dashboard (2026-12-30)
 
 ### Added

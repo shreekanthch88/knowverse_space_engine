@@ -1,0 +1,73 @@
+{
+  "template_id": "astronomy/planetary_motion",
+  "version": "1.0.0",
+  "name": "Keplerian Planetary Motion (Two-Body Orbit)",
+  "description": "Computes perihelion, aphelion, semi-minor axis, focal distance, and Keplerian period for an elliptical two-body orbit around a solar-mass star.",
+  "subject_family": "astronomy",
+  "parameters": [
+    {
+      "name": "semi_major_axis_au",
+      "label": "Semi-Major Axis (a)",
+      "description": "Half of the longest diameter of the elliptical orbit.",
+      "param_type": "float",
+      "unit": "AU",
+      "default": 1.524,
+      "min_value": 0.2,
+      "max_value": 40.0
+    },
+    {
+      "name": "eccentricity",
+      "label": "Orbital Eccentricity (e)",
+      "description": "0 = circle, closer to 1 = elongated ellipse.",
+      "param_type": "float",
+      "unit": "dimensionless",
+      "default": 0.25,
+      "min_value": 0.0,
+      "max_value": 0.85
+    },
+    {
+      "name": "star_mass_solar",
+      "label": "Central Star Mass",
+      "description": "Mass of the central star in solar masses.",
+      "param_type": "float",
+      "unit": "solar_masses",
+      "default": 1.0,
+      "min_value": 0.1,
+      "max_value": 10.0
+    },
+    {
+      "name": "show_focus_markers",
+      "label": "Show Ellipse Foci",
+      "description": "Display primary star focus and empty secondary focus.",
+      "param_type": "boolean",
+      "default": true
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "mathematical_model",
+    "assumptions": [
+      "Idealized Newtonian two-body point-mass system (planet mass << star mass).",
+      "Kepler's Third Law: T = sqrt(a^3 / M_star) in Earth years, AU, and solar masses."
+    ],
+    "units": ["AU", "earth_years", "solar_masses"],
+    "sources": ["Classical Keplerian orbital mechanics textbook equations."],
+    "limitations": [
+      "Neglects gravitational perturbations from other bodies and general-relativistic perihelion precession."
+    ],
+    "reviewed": false,
+    "notes": "Two-body mathematical model; pending human scientific review."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/astronomy/planetary_motion",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 12.0,
+  "recommended_fps": 30,
+  "labels": ["Star at Focus", "Perihelion", "Aphelion", "Elliptical Orbit"],
+  "tags": ["astronomy", "kepler", "orbit", "planetary-motion"],
+  "entrypoint": "templates.astronomy.planetary_motion.template:PlanetaryMotionTemplate"
+}

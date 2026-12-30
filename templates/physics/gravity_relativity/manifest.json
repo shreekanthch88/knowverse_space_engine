@@ -1,0 +1,63 @@
+{
+  "template_id": "physics/gravity_relativity",
+  "version": "1.0.0",
+  "name": "Gravity & Spacetime Curvature (Embedding Analogy)",
+  "description": "Computes Newtonian escape velocity, Schwarzschild radius, and static-observer gravitational time-dilation factor alongside an illustrative rubber-sheet embedding grid.",
+  "subject_family": "physics",
+  "parameters": [
+    {
+      "name": "mass_earth_masses",
+      "label": "Body Mass (Earth Masses)",
+      "description": "Central mass expressed in Earth masses (1.0 = Earth).",
+      "param_type": "float",
+      "unit": "earth_masses",
+      "default": 1.0,
+      "min_value": 0.1,
+      "max_value": 1000000.0
+    },
+    {
+      "name": "radius_km",
+      "label": "Surface / Reference Radius",
+      "description": "Radial coordinate from the body center in kilometers.",
+      "param_type": "float",
+      "unit": "km",
+      "default": 6371.0,
+      "min_value": 5.0,
+      "max_value": 2000000.0
+    },
+    {
+      "name": "show_clock_comparison",
+      "label": "Show Clock-Rate Analogy",
+      "description": "Toggle illustrative deep-well vs distant-observer clock comparison overlay.",
+      "param_type": "boolean",
+      "default": true
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "mathematical_model",
+    "assumptions": [
+      "Spherically symmetric, non-rotating Schwarzschild exterior metric outside the body.",
+      "Gravitational time-dilation factor computed as dtau/dt = sqrt(1 - r_s / r) for r > r_s."
+    ],
+    "units": ["earth_masses", "km", "km/s", "dimensionless_factor"],
+    "sources": ["Standard general relativity weak/Schwarzschild gravitational time dilation and Newtonian escape velocity."],
+    "limitations": [
+      "Rubber-sheet curved grid is a 2D embedding analogy, NOT a literal explanation of why objects fall (time curvature dominates weak-field gravity)."
+    ],
+    "reviewed": false,
+    "notes": "Pending human physics review."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/physics/gravity_relativity",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 14.0,
+  "recommended_fps": 30,
+  "labels": ["Spacetime Embedding Analogy", "Escape Velocity (v_esc)", "Gravitational Time Dilation"],
+  "tags": ["physics", "gravity", "relativity", "spacetime"],
+  "entrypoint": "templates.physics.gravity_relativity.template:GravityRelativityTemplate"
+}

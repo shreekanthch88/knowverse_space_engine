@@ -1,0 +1,60 @@
+{
+  "template_id": "physics/atomic_structure",
+  "version": "1.0.0",
+  "name": "Atomic Structure (Pedagogical Shell Analogy)",
+  "description": "Generates shell electron occupancy for elements Z=1..20 (H through Ca) using the simplified Bohr-like concentric shell model, explicitly noting quantum orbital wavefunctions differ from fixed planetary orbits.",
+  "subject_family": "physics",
+  "parameters": [
+    {
+      "name": "atomic_number",
+      "label": "Atomic Number (Z)",
+      "description": "Proton/neutral-electron count (1=Hydrogen to 20=Calcium).",
+      "param_type": "integer",
+      "default": 6,
+      "min_value": 1,
+      "max_value": 20
+    },
+    {
+      "name": "show_orbital_rings",
+      "label": "Show Shell Rings",
+      "description": "Display concentric pedagogical shell rings.",
+      "param_type": "boolean",
+      "default": true
+    },
+    {
+      "name": "model_style",
+      "label": "Representation Style",
+      "description": "Choose Bohr-like shell analogy or simplified electron cloud hint.",
+      "param_type": "enum",
+      "default": "bohr_shell_analogy",
+      "choices": ["bohr_shell_analogy", "electron_cloud_hint"]
+    }
+  ],
+  "scientific_disclosure": {
+    "representation_level": "artistic_representation",
+    "assumptions": [
+      "Neutral atom with proton count = electron count = Z (for Z=1..20).",
+      "Simplified shell capacities: 2, 8, 8, 2 for K, L, M, N shells."
+    ],
+    "units": ["atomic_number (Z)", "electrons"],
+    "sources": ["IUPAC element symbols Z=1..20 and introductory atomic shell model."],
+    "limitations": [
+      "Electrons do NOT orbit the nucleus on fixed circular tracks like planets; real atomic orbitals are 3D quantum probability distributions."
+    ],
+    "reviewed": false,
+    "notes": "Pedagogical shell analogy only; clearly disclose quantum-mechanical limitation."
+  },
+  "license_info": {
+    "author": "KNOWVERSE SCIENCE ENGINE Project",
+    "source": "internal://templates/physics/atomic_structure",
+    "license_name": "Project Internal (repo license TBD)",
+    "attribution": "KNOWVERSE SCIENCE ENGINE",
+    "commercial_use_allowed": false,
+    "modification_allowed": true
+  },
+  "recommended_duration_seconds": 12.0,
+  "recommended_fps": 30,
+  "labels": ["Nucleus (Protons + Neutrons)", "Simplified Electron Shells", "Pedagogical Analogy (Not True Orbits)"],
+  "tags": ["physics", "atom", "electrons", "quantum"],
+  "entrypoint": "templates.physics.atomic_structure.template:AtomicStructureTemplate"
+}

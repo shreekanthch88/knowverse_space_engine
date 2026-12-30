@@ -11,7 +11,7 @@
 - File-based JSON storage has no multi-process file locking yet (single-writer local workflow; acceptable for current phase).
 - `GET /health` still reports `"phase": "phase_1_foundation"` to avoid churning the Phase 1 health test until a dedicated status/version bump strategy is approved.
 - `get_template_manager` currently re-scans `templates/` on each request (fast for a small template library; caching can be added if the library grows significantly in Phase 11).
-- Only one starter template (`astronomy/black_hole_basic` v1.0.0) exists; it is marked `reviewed: false`.
+- All **8 scientific templates** are implemented and unit-tested, and are intentionally marked `reviewed: false` pending human scientific review. `earth_science` and `technology` template families remain open for future expansion.
 - **Phase 7 live-export blocker:** `ffmpeg` and `ffprobe` are **not installed** on this host (`ffmpeg_available: false`, `ffprobe_available: false`). Live MP4 export and FFprobe inspection remain unverified until FFmpeg is installed.
 - Note: `overlay_svg_path` on `VideoClipSpec` is stored as metadata for future SVG rasterization + overlay compositing once FFmpeg + a rasterizer (or Blender) are installed.
 - **Optional cloud rendering:** Disabled by default; no live cloud provider SDK/connector is implemented yet (`CLOUD_PROVIDER_NOT_CONNECTED` even if approved).
