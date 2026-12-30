@@ -2,6 +2,17 @@
 
 All notable changes to KNOWVERSE SCIENCE ENGINE are recorded here.
 
+## [0.1.0] — Phase 9: Quality Control (2026-12-30)
+
+### Added
+- `quality_control/` package (`schemas.py`, `frame_checks.py`, `media_checks.py`, `review_checks.py`, `engine.py`): missing-frame sequence detection, zero-byte/corrupt PNG detection, pure-stdlib 8-bit PNG luminance black-frame detection, ISO BMFF/MP4 box integrity (`ftyp`/`moov`), PCM WAV integrity/duration/silence detection, A/V sync drift checks, resolution/duration checks, render log error scanning, epistemic scientific review checklist, and asset licensing audit.
+- REST endpoint `POST /api/v1/qc/projects/{project_id}/review` (`backend/app/api/quality_control.py`).
+- Updated `pyproject.toml` package discovery to include `quality_control*`.
+- Automated tests using intentionally corrupted/defective media (`backend/tests/test_quality_control.py`) and `documentation/PHASE_9_REPORT.md`.
+
+### Notes
+- No new Python dependencies were added. Automated QC explicitly never certifies scientific accuracy on its own.
+
 ## [0.1.0] — Phase 8: Rendering Infrastructure (2026-12-30)
 
 ### Added

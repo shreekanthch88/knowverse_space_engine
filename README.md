@@ -11,7 +11,7 @@ Independent scientific animation and cinematic educational video production plat
 
 ## Current Status
 
-**Phase 8 — Rendering Infrastructure (implemented & verified at code/API level; live Blender/FFmpeg verification remains open for Phases 4, 5, 7).**
+**Phase 9 — Quality Control (implemented & verified with intentionally defective media; live Blender/FFmpeg media verification remains open for Phases 4, 5, 7).**
 
 Implemented so far:
 - **Phase 1 — Foundation:** Python 3.12+ isolated environment, FastAPI skeleton, Pydantic Settings, logging, JSON error handling, Pydantic project/scene schemas, health endpoints.
@@ -21,9 +21,10 @@ Implemented so far:
 - **Phase 5 — Animation & Camera Controller (Partial — rendered animation pending):** easing, keyframes, trajectories, `AnimationController`, `CameraController`, `bpy` hooks.
 - **Phase 6 — 2D Motion Graphics Engine:** programmatic SVG engine (`engines/motion_graphics/`) and `/api/v1/engines/motion-graphics/*`.
 - **Phase 7 — Cinematic Video Composition (Partial — live MP4 export pending):** FFmpeg filtergraph, adapter, `9:16`/`16:9` presets, `/api/v1/engines/composition/*`. **FFmpeg/FFprobe not installed.**
-- **Phase 8 — Rendering Infrastructure:** Preview/Standard/High-Quality render profiles, pluggable `RenderBackendAdapter`, `LocalBlenderRenderAdapter`, approval-gated `OptionalCloudRenderAdapter` (disabled by default; blocks unpaid/unapproved jobs), persistent JSON `RenderJobQueue` (`queued`/`running`/`completed`/`failed`/`cancelled` + retries), pure-stdlib host CPU/RAM/disk monitor, and `/api/v1/rendering/*` APIs.
+- **Phase 8 — Rendering Infrastructure:** Preview/Standard/High-Quality profiles, local & approval-gated cloud adapters, persistent JSON job queue, pure-stdlib CPU/RAM/disk monitor, `/api/v1/rendering/*`.
+- **Phase 9 — Quality Control:** Missing-frame & pure-stdlib PNG black-frame detection, MP4 box integrity, WAV audio/silence check, A/V sync drift check, resolution/duration validation, render log inspection, scientific review checklist (explicitly never certifies scientific accuracy automatically), asset licensing audit, and `POST /api/v1/qc/projects/{project_id}/review`.
 
-**Not yet implemented (planned for later phases):** quality control (Phase 9), React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
+**Not yet implemented (planned for later phases):** React dashboard (Phase 10), expanded subject template library (Phase 11), and final release packaging (Phase 12).
 
 ---
 
@@ -111,6 +112,7 @@ knowverse_science_engine/
 │   ├── adapters/                # Abstract, LocalBlender & approval-gated OptionalCloud adapters
 │   ├── queue/                   # Persistent atomic JSON render job queue & retry manager
 │   └── resources.py             # Pure-stdlib CPU/RAM/disk monitor & advisories
+├── quality_control/             # Frame, MP4, WAV, sync, log, scientific & licensing QC engine
 ├── templates/
 │   ├── base.py                  # Common ScientificTemplate ABC interface
 │   └── astronomy/
@@ -136,7 +138,7 @@ knowverse_science_engine/
 | 6 | 2D Motion Graphics Engine | Complete at code/test level (visual 3D overlay check pending Blender) |
 | 7 | Cinematic Video Composition | Partial — code & mocked tests pass; live MP4 export pending FFmpeg |
 | 8 | Rendering Infrastructure | Complete at code/API level (live render backends pending install) |
-| 9 | Quality Control | Pending |
+| 9 | Quality Control | Complete at code/test level (real Blender/FFmpeg media pending) |
 | 10 | React Production Dashboard | Pending |
 | 11 | Scientific Template Library | Pending |
 | 12 | Final Integration and Release | Pending |
