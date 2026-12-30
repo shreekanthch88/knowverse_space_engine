@@ -1,0 +1,15 @@
+# Known Issues & Open Items
+
+## Open Decisions Requiring Project Owner Input
+1. **Software license (`LICENSE`):** Not yet specified in Blueprint or Master Instruction (e.g., MIT, Apache-2.0, proprietary).
+2. **GitHub remote:** Local Git repository initialized at `D:\knowverse_science_engine`; no GitHub remote created or pushed yet.
+3. **Reference video for black-hole PoC:** Mentioned in Master Instruction, not yet provided in this workspace. Needed before Phase 4/6/11 visual design.
+
+## Technical Limitations (Expected at Phase 1)
+- No persistent storage or project CRUD endpoints yet (Phase 2).
+- No scientific template registry or discovery yet (Phase 3).
+- No 3D rendering capability yet — Blender integration is Phase 4.
+- No 2D motion graphics or video composition yet (Phases 6–7).
+- No frontend dashboard yet (Phase 10).
+- Local development host has ~4 GB RAM; default `python` on PATH is 3.10.8, so commands must use `.venv` / `py -3.12`.
+- Pytest reports one third-party deprecation warning: `StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead.` Tests pass cleanly (`16 passed`); migrating the dev dependency to `httpx2` can be evaluated in Phase 2 after verifying compatibility.
